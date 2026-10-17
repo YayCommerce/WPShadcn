@@ -1,6 +1,6 @@
 <?php
 /**
- * Prompts the site owner to install or activate the Shadcn Blocks plugin.
+ * Prompts the site owner to install or activate the YayCommerce Blocks for Shadcn UI plugin.
  *
  * The theme ships layouts; the plugin ships the blocks those layouts are built
  * from and Shadcn AI that assembles them. Without the plugin the theme still
@@ -23,14 +23,14 @@ class Caller {
 	 * WordPress.org slug — matches PLUGIN_SLUG in the plugin's release.sh, so
 	 * it is also the directory name of an installed release build.
 	 */
-	const PLUGIN_SLUG = 'shadcn-blocks';
+	const PLUGIN_SLUG = 'yaycommerce-blocks-for-shadcn-ui';
 
 	/**
 	 * Main file of the plugin, relative to its own directory. Used to find an
 	 * installed copy whatever its folder is called (a git checkout may sit in
-	 * `wpshadcn-blocks/`, a wp.org install in `shadcn-blocks/`).
+	 * `wpshadcn-blocks/`, a wp.org install in `yaycommerce-blocks-for-shadcn-ui/`).
 	 */
-	const PLUGIN_FILE = 'shadcn-blocks.php';
+	const PLUGIN_FILE = 'yaycommerce-blocks-for-shadcn-ui.php';
 
 	/** AJAX action and nonce for the editor modal's one-click plugin setup. */
 	const SETUP_ACTION = 'shadcn_ai_install_blocks';
@@ -98,7 +98,7 @@ class Caller {
 	}
 
 	/**
-	 * One click from the editor modal: make Shadcn Blocks active, installing
+	 * One click from the editor modal: make YayCommerce Blocks for Shadcn UI active, installing
 	 * it from WordPress.org first when it is missing entirely.
 	 */
 	public function ajax_install_blocks() {
@@ -170,7 +170,7 @@ class Caller {
 	}
 
 	/**
-	 * Path of the installed plugin ("<dir>/shadcn-blocks.php"), or '' when it
+	 * Path of the installed plugin ("<dir>/yaycommerce-blocks-for-shadcn-ui.php"), or '' when it
 	 * is not installed at all.
 	 *
 	 * @return string
@@ -217,7 +217,7 @@ class Caller {
 		<div class="notice notice-info">
 			<p>
 				<strong><?php esc_html_e( 'Shadcn', 'shadcn' ); ?>:</strong>
-				<?php esc_html_e( 'Install the Shadcn Blocks plugin to use the theme\'s blocks, section patterns and Shadcn AI.', 'shadcn' ); ?>
+				<?php esc_html_e( 'Install the YayCommerce Blocks for Shadcn UI plugin to use the theme\'s blocks, section patterns and Shadcn AI.', 'shadcn' ); ?>
 			</p>
 			<p>
 				<a class="button button-primary" href="<?php echo esc_url( $action['url'] ); ?>">
@@ -245,14 +245,14 @@ class Caller {
 
 		return array(
 			'url'   => $url,
-			'label' => __( 'Install Shadcn Blocks', 'shadcn' ),
+			'label' => __( 'Install YayCommerce Blocks for Shadcn UI', 'shadcn' ),
 		);
 	}
 
 	/**
 	 * Link that activates an already installed copy.
 	 *
-	 * @param string $path Plugin path, e.g. "shadcn-blocks/shadcn-blocks.php".
+	 * @param string $path Plugin path, e.g. "yaycommerce-blocks-for-shadcn-ui/yaycommerce-blocks-for-shadcn-ui.php".
 	 * @return array{url:string,label:string}|array{} Empty when not permitted.
 	 */
 	private function activate_action( $path ) {
@@ -267,7 +267,7 @@ class Caller {
 
 		return array(
 			'url'   => $url,
-			'label' => __( 'Activate Shadcn Blocks', 'shadcn' ),
+			'label' => __( 'Activate YayCommerce Blocks for Shadcn UI', 'shadcn' ),
 		);
 	}
 }

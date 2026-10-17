@@ -20,7 +20,7 @@ class Core {
 		// another having been loaded first.
 		require_once __DIR__ . '/Patterns/CheckoutLayout.php';
 		// The blocks, the section patterns and Shadcn AI all ship with the
-		// Shadcn Blocks plugin; this only asks for it when missing.
+		// YayCommerce Blocks for Shadcn UI plugin; this only asks for it when missing.
 		require_once __DIR__ . '/BlocksPlugin/Caller.php';
 	}
 

@@ -1,5 +1,5 @@
 /**
- * Shadcn AI setup entry — shown only when the Shadcn Blocks plugin is not
+ * Shadcn AI setup entry — shown only when the YayCommerce Blocks for Shadcn UI plugin is not
  * active (the plugin ships the real UI; this script is never enqueued
  * alongside it). Registers the same sparkle sidebar in the same spot, but
  * the modal's job is getting the plugin active: one click installs from
@@ -100,21 +100,21 @@
         null,
         phase === "done"
           ? __(
-              "Shadcn Blocks is now active. Reload the editor to start composing.",
+              "YayCommerce Blocks for Shadcn UI is now active. Reload the editor to start composing.",
               "shadcn"
             )
           : SETUP.canSetup
             ? installed
               ? __(
-                  "Shadcn AI needs the Shadcn Blocks plugin. It is installed but not active — one click below and you are ready.",
+                  "Shadcn AI needs the YayCommerce Blocks for Shadcn UI plugin. It is installed but not active — one click below and you are ready.",
                   "shadcn"
                 )
               : __(
-                  "Shadcn AI needs the Shadcn Blocks plugin. One click below installs it from WordPress.org and activates it — no other setup is required.",
+                  "Shadcn AI needs the YayCommerce Blocks for Shadcn UI plugin. One click below installs it from WordPress.org and activates it — no other setup is required.",
                   "shadcn"
                 )
             : __(
-                "Shadcn AI needs the Shadcn Blocks plugin. Ask a site administrator to install and activate it.",
+                "Shadcn AI needs the YayCommerce Blocks for Shadcn UI plugin. Ask a site administrator to install and activate it.",
                 "shadcn"
               )
       ),
@@ -160,8 +160,8 @@
                     ? __("Activating…", "shadcn")
                     : __("Installing…", "shadcn")
                   : installed
-                    ? __("Activate Shadcn Blocks", "shadcn")
-                    : __("Install Shadcn Blocks", "shadcn")
+                    ? __("Activate YayCommerce Blocks for Shadcn UI", "shadcn")
+                    : __("Install YayCommerce Blocks for Shadcn UI", "shadcn")
               )
             : SETUP.fallbackUrl
               ? // Plugins screen when only activation is missing; the public
@@ -176,7 +176,7 @@
                   },
                   SETUP.installed
                     ? __("Open Plugins", "shadcn")
-                    : __("View Shadcn Blocks plugin", "shadcn")
+                    : __("View YayCommerce Blocks for Shadcn UI plugin", "shadcn")
                 )
               : null,
         el(
