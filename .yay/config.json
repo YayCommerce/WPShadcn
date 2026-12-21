@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "plugin": {
+    "kind": "theme",
+    "name": "Shadcn",
+    "slug": "shadcn",
+    "mainFile": "style.css",
+    "textDomain": "shadcn",
+    "wporgSlug": "shadcn"
+  },
+  "editions": [
+    "free"
+  ],
+  "requires": {
+    "php": "5.3",
+    "wp": "6.4",
+    "wc": null
+  },
+  "tested": {
+    "wp": "7.1",
+    "wc": null
+  },
+  "git": {
+    "baseBranch": "main",
+    "tagFormat": "v{version}",
+    "branchTypes": [
+      "feat",
+      "fix",
+      "chore",
+      "hotfix",
+      "docs",
+      "refactor",
+      "test"
+    ],
+    "scopes": [
+      "woocommerce"
+    ]
+  },
+  "commands": {
+    "install": "composer install",
+    "package": "bash BUILD-RELEASE.sh"
+  },
+  "package": {
+    "output": "release/{slug}-{version}.zip",
+    "forbidden": {}
+  },
+  "versionFiles": [
+    {
+      "file": "style.css",
+      "pattern": "^[[:space:]*]*Version:[[:space:]]*([0-9][^[:space:]]*)"
+    },
+    {
+      "file": "readme.txt",
+      "pattern": "^Stable tag:[[:space:]]*([0-9][^[:space:]]*)"
+    }
+  ],
+  "generatedPaths": [
+    "vendor/",
+    "node_modules/",
+    "release/"
+  ],
+  "changelog": {
+    "readme": "readme.txt",
+    "notesDir": "docs/releases"
+  },
+  "checks": [],
+  "keep": []
+}
