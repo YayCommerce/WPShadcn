@@ -10,10 +10,15 @@ log.xml
 /vendor
 tools/vendor
 
-.claude/
-docs/
-plans/
 .opencode/
-CLAUDE.md
 repomix-output.xml
 .repomixignore
+# yay harness
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+.yay/local.json
+.yay/runs/
+.yay/designs/
+.yay/briefs/
+.yay-release/
