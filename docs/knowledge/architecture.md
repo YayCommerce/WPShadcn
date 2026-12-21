@@ -1,0 +1,91 @@
+---
+area: architecture
+updated: 2026-12-21
+updated_ref: dc89996
+covers: [functions.php, inc/, assets/, theme.json, style.css, templates/, parts/, patterns/, styles/]
+---
+# Architecture
+
+> Update when: a file is added to the boot chain in `functions.php` or `inc/`, a pattern family, template or template part is added or renamed, a block setting is added, or the contract with the blocks plugin changes.
+
+Shadcn is a free block (FSE) theme. Its main file is `style.css` (theme header, version, and the light/dark CSS custom properties). Most of what a merchant sees is markup in `templates/`, `parts/` and `patterns/`, styled by `theme.json` and `style.css`. The PHP in `inc/` adds a few editor features on top.
+
+## Boot
+
+`functions.php` loads in this order:
+
+1. `vendor/autoload.php`, the Composer PSR-4 map `Shadcn\` → `inc/` (`composer.json`). `vendor/` is gitignored, so a fresh checkout fatals until `composer install` runs. The autoloader is what finds `Shadcn\Traits\SingletonTrait` and `Shadcn\Interfaces\BlockSettingsInterface`; nothing `require`s them.
+2. `inc/Core.php`: theme supports (`after_setup_theme`), the editor stylesheet `assets/css/editor-style.css`, and starter content. It also requires:
+   - `inc/Core/Blocks.php`: on `init` (priority 1) registers the `shadcn` and `shadcn-banner` pattern categories (filterable, see [helpers.md](helpers.md#hooks-the-theme-exposes)), then requires `inc/BlockSettings/BlockSettingsBootstrap.php` and `inc/Blocks/SvgImage/Caller.php`.
+   - `inc/Core/Patterns.php`: registers one PHP pattern, `shadcn/banner-heading`.
+   - `inc/Patterns/CheckoutLayout.php`: shared markup builder for the checkout layout patterns. It is loaded here, not from a pattern file, because WordPress loads `patterns/` in no fixed order (comment in `inc/Core.php`).
+   - `inc/BlocksPlugin/Caller.php`: the companion-plugin prompt (below).
+3. `inc/DarkMode.php`: enqueues `style.css` (handle `shadcn-style`) and `assets/js/dark-mode.js`, and adds the `dark` class server side.
+4. `inc/Integrations.php` → `inc/Integrations/WooCommerce.php`: enqueues the WooCommerce stylesheets.
+
+Every class uses `SingletonTrait` and instantiates itself on the last line of its own file (`Foo::get_instance();`). Loading a file is what turns the feature on; there is no central registry.
+
+## Markup: templates, parts, patterns, styles
+
+| Path | What |
+|---|---|
+| `templates/` | 18 block templates, including WooCommerce ones (`archive-product.html`, `single-product.html`, `taxonomy-product_*.html`, `page-cart.html`, `page-checkout.html`, `order-confirmation.html`, `product-search-results.html`) and `coming-soon.html` |
+| `parts/` | `header`, `footer`, `checkout-header`, `checkout-footer`, declared in `theme.json` → `templateParts`. Parts embed patterns (`parts/checkout-header.html` uses `shadcn/header-2`) |
+| `patterns/` | 40 file-based patterns, slug `shadcn/<file>`. Every one has an `AI Hint:` header line |
+| `styles/blocks/*.json` | 8 block style variations (badge, card group, button variants, pill navigation), each with `blockTypes`. There are no global style variations (`styles/*.json`) |
+| `theme.json` | `version: 3`, palette, typography, spacing, template parts |
+
+### The `AI Hint:` header
+
+Each pattern's docblock carries `AI Hint: <one sentence>`. The theme itself never reads it. The companion plugin's PatternHintReader (inc/ShadcnAi/PatternHintReader.php in the plugin repo) reads it from the active theme's pattern files so Shadcn AI can match a prompt to a pattern. A pattern without the line is invisible to Shadcn AI. Keep it on every new pattern.
+
+### Pattern families
+
+- **Section patterns** (`hero-*`, `features-*`, `incentives-*`, `logo-*`, `testimonial-12`, `cta-*`, `blog-1`, `404-*`, `header-*`, `footer-*`): in the inserter under `shadcn` plus a topic category.
+- **Layout patterns** (`checkout-*`, `mini-cart-*`): `Inserter: no`. Only the layout picker uses them. 16 patterns are `Inserter: no`, these 12 plus the four `template-*` patterns that templates embed.
+
+## Block settings (editor extensions)
+
+`inc/BlockSettings/BlockSettingsBootstrap.php` loads three features. Each pairs a PHP `Caller.php` with a plain `script.js` that uses `wp.*` globals. There is no build step.
+
+| Feature | PHP side | What it does |
+|---|---|---|
+| Button size | `inc/BlockSettings/ButtonSize/Caller.php` | Adds a `size` attribute to `core/button` via `block_type_metadata_settings`; the size control and class are in `script.js`, the sizes in `style.css` |
+| Hover settings | `inc/BlockSettings/HoverSettings/Caller.php` | Reads `style.hoverBackgroundColor`, `style.hoverTextColor`, `style.hoverBorder` on any block that supports colour or border, and writes `--hover-*` CSS variables into the rendered `style` attribute (`render_block`, plus a separate `render_block_woocommerce/product-button` path that also reads `data-hover-*` attributes). The frontend stylesheet is enqueued only when a block needed it |
+| Layout picker | `inc/BlockSettings/LayoutPicker/Caller.php` | "Change layout" toolbar button on `woocommerce/mini-cart-contents` and `woocommerce/checkout` |
+
+`inc/Blocks/SvgImage/Caller.php` adds an "SVG Image" variation of `core/image`: attributes `svgCode`, `svgColor`, `svgSize`, rendered inline on `render_block_core/image` after `wp_kses` with an SVG allow-list (`get_allowed_svg_tags()`).
+
+### Layout picker contract
+
+- A **family** is a target block plus a pattern-name prefix (`shadcn/mini-cart-`, `shadcn/checkout-`), defined in `LayoutPicker\Caller::get_families()`. A family with no matching registered patterns gets no button.
+- The layout class is derived from the pattern slug: `shadcn/checkout-stepped` → `is-checkout-stepped`. The CSS for that class lives in `assets/css/checkout-layouts.css` or `assets/css/mini-cart-layouts.css`. Renaming a pattern file renames its class and breaks existing sites' markup.
+- Layout markup is passed from PHP as `window.shadcnLayoutPickers`, because the editor's `getBlockPatterns()` omits `Inserter: no` patterns.
+- Root attributes come from `parse_blocks()` and not the editor parser, so a layout change does not reset the Checkout block's store settings. `className` is dropped so classes the user added survive (`get_root_attributes()` docblock).
+- Checkout layouts all call `\Shadcn\Patterns\CheckoutLayout::render( $attributes )`. The block tree must stay complete, because WooCommerce re-inserts missing children of `checkout-fields-block` and `checkout-totals-block`. Pass every attribute a layout cares about, including those switched off, or the previous layout's value stays.
+- `patterns/mini-cart-compact.php` is the only mini-cart layout whose block tree differs (no cart button block).
+
+## Dark mode
+
+- State: `localStorage` key `shadcn_dark_mode` (`'true'`/`'false'`) and cookie `shadcn-theme-mode` (`dark`/`light`).
+- `DarkMode::add_dark_mode_sync()` prints an inline script at `wp_head` priority 1 that copies localStorage, or the system preference, into the cookie.
+- `DarkMode::html_classes()` (`language_attributes` filter) adds `class="dark" style="color-scheme: dark;"` to `<html>` when the cookie says dark, on the front end only. This is what avoids the flash on load.
+- `assets/js/dark-mode.js` binds every `.dark-mode-toggle` element. The toggle in `patterns/header-1.php` and `patterns/header-2.php` is `<!-- wp:icon {"icon":"core/styles","className":"dark-mode-toggle"} /-->`.
+- Dark colours are CSS custom properties under `.dark` in `style.css` and `assets/css/woocommerce.css`.
+
+## WooCommerce
+
+`inc/Integrations/WooCommerce.php` enqueues `assets/css/woocommerce.css`, `mini-cart-layouts.css` and `checkout-layouts.css` on both `wp_enqueue_scripts` and `enqueue_block_assets`, so the editor canvas looks like the front end. It does this whether or not WooCommerce is active. The layout CSS only matches once a layout class is applied. The theme has no PHP hooks into WooCommerce data, only templates, patterns and CSS.
+
+## Companion plugin: YayCommerce Blocks for Shadcn UI
+
+The section blocks, extra patterns and Shadcn AI ship in a separate plugin (repo `wpshadcn-blocks`, main file yaycommerce-blocks-for-shadcn-ui.php). The theme works without it. `inc/BlocksPlugin/Caller.php`:
+
+- **Detects it** by the constant `SHADCN_BLOCKS_VERSION` (defined by the plugin when it loads) for "active", and by scanning `get_plugins()` for the basename yaycommerce-blocks-for-shadcn-ui.php for "installed", whatever its folder is called.
+- **Admin notice** on the dashboard, themes, plugins and plugin-install screens: an install or activate button, shown only to users with `install_plugins` / `activate_plugins`.
+- **Editor one-click setup**: when the plugin is inactive, enqueues `inc/BlocksPlugin/editor-setup-script.js`, which registers a `shadcn-ai` editor plugin whose modal installs it from WordPress.org and activates it via AJAX action `shadcn_ai_install_blocks` (nonce and capability checked in `ajax_install_blocks()`). The plugin registers the same `shadcn-ai` name, which is why the theme never enqueues this script while the plugin is active.
+- `PLUGIN_SLUG` (`yaycommerce-blocks-for-shadcn-ui`) must match the plugin's wp.org slug and `PLUGIN_SLUG` in its release.sh. Renaming either side breaks install.
+
+## Storage
+
+The theme stores no options, meta or tables of its own. Its only state is the dark-mode cookie and localStorage key above, plus starter content (`Core::starter_content_setup()`).

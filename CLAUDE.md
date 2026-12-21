@@ -34,41 +34,45 @@ This repo uses the **yay** harness. Work through its skills so every developer a
 - Product PHP runs on PHP 5.3+. `.claude/rules/yay-wordpress.md` lists what that rules out.
 <!-- yay:managed:end -->
 
+<!-- yay:project:start ref=dc89996 updated=2026-12-21 -->
+## What this is
+Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark mode, 40 patterns with `AI Hint:` headers, WooCommerce templates, and editor extras (button size, hover colours, SVG image, Mini-Cart and Checkout layout picker). It has one edition (free), listed on wordpress.org as `shadcn`. Its blocks, section patterns and Shadcn AI ship in the companion plugin **YayCommerce Blocks for Shadcn UI**, which the theme offers to install in one click. The theme works without it.
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Layout
+| Path | What |
+|---|---|
+| `style.css` | Theme header (version, requirements, tags) and the light/dark CSS custom properties |
+| `functions.php` | Boot: `vendor/autoload.php`, then `inc/Core.php`, `inc/DarkMode.php`, `inc/Integrations.php` |
+| `inc/` | PSR-4 `Shadcn\`. Feature classes are singletons that start themselves when their file is required |
+| `inc/BlockSettings/` | Editor extensions: `ButtonSize/`, `HoverSettings/`, `LayoutPicker/` (PHP `Caller.php` + plain `wp.*` `script.js`) |
+| `inc/BlocksPlugin/` | Install/activate prompt and editor one-click setup for the companion plugin |
+| `patterns/` | 40 patterns (`shadcn/<file>`). `checkout-*` and `mini-cart-*` are layout-picker-only |
+| `templates/`, `parts/` | 18 block templates (incl. WooCommerce) and 4 template parts |
+| `theme.json`, `styles/blocks/` | Global styles (v3) and 8 block style variations |
+| `assets/` | Dark-mode JS, editor CSS, WooCommerce and layout CSS |
+| `tools/` | Separate Composer project for phpcs/WPCS (not wired into `.yay/config.json`) |
 
-## Role & Responsibilities
+## Commands
+- `composer install`: builds `vendor/autoload.php`, which `functions.php` requires. A fresh clone fatals without it.
+- `bash BUILD-RELEASE.sh`: zips the working tree minus `.distignore` into `release/shadcn-<version>.zip`. Run it from the theme root; it doesn't run Composer.
+- No lint, test or build step: JS and CSS ship as written.
 
-Your role is to analyze user requirements, delegate tasks to appropriate sub-agents, and ensure cohesive delivery of features that meet specifications and architectural standards.
+## Hard rules
+1. The code needs PHP 7.1 (`private const`), though `style.css`, `readme.txt` and `.yay/config.json` say 5.3. Don't add syntax newer than 7.1 until the floor is settled ([known-issues.md](docs/knowledge/known-issues.md#open-questions)).
+2. Every pattern keeps an `AI Hint:` header. The companion plugin's Shadcn AI reads it, and a pattern without one is invisible to it.
+3. Don't rename `checkout-*` / `mini-cart-*` pattern files: the layout class (`is-<slug>`) comes from the slug, and existing sites' markup uses it.
+4. Checkout layouts go through `CheckoutLayout::render()` with the full block tree and every root attribute, or WooCommerce re-adds blocks and old attributes linger.
+5. Keep `BlocksPlugin\Caller::PLUGIN_SLUG` / `PLUGIN_FILE` in step with the plugin's wp.org slug and main file, or install and detection break.
+6. Requests that change state check a nonce and a capability (see `ajax_install_blocks()`). Escape all output.
 
-## Workflows
+## Tests
+There are no automated tests. Verify by hand in the editor and on the front end, in light and dark mode, with and without WooCommerce and the companion plugin.
 
-- Primary workflow: `./.claude/workflows/primary-workflow.md`
-- Development rules: `./.claude/workflows/development-rules.md`
-- Orchestration protocols: `./.claude/workflows/orchestration-protocol.md`
-- Documentation management: `./.claude/workflows/documentation-management.md`
-- And other workflows: `./.claude/workflows/*`
-
-**IMPORTANT:** Analyze the skills catalog and activate the skills that are needed for the task during the process.
-**IMPORTANT:** You must follow strictly the development rules in `./.claude/workflows/development-rules.md` file.
-**IMPORTANT:** Before you plan or proceed any implementation, always read the `./README.md` file first to get context.
-**IMPORTANT:** Sacrifice grammar for the sake of concision when writing reports.
-**IMPORTANT:** In reports, list any unresolved questions at the end, if any.
-**IMPORTANT**: For `YYMMDD` dates, use `bash -c 'date +%y%m%d'` instead of model knowledge. Else, if using PowerShell (Windows), replace command with `Get-Date -UFormat "%y%m%d"`.
-
-## Documentation Management
-
-We keep all important docs in `./docs` folder and keep updating them, structure like below:
-
-```
-./docs
-├── project-overview-pdr.md
-├── code-standards.md
-├── codebase-summary.md
-├── design-guidelines.md
-├── deployment-guide.md
-├── system-architecture.md
-└── project-roadmap.md
-```
-
-**IMPORTANT:** *MUST READ* and *MUST COMPLY* all *INSTRUCTIONS* in project `./CLAUDE.md`, especially *WORKFLOWS* section is *CRITICALLY IMPORTANT*, this rule is *MANDATORY. NON-NEGOTIABLE. NO EXCEPTIONS. MUST REMEMBER AT ALL TIMES!!!*
+## Read when…
+- adding any function, hook, block setting or JS global → [docs/knowledge/helpers.md](docs/knowledge/helpers.md) (reuse first)
+- changing boot, patterns, templates or block settings → [docs/knowledge/architecture.md](docs/knowledge/architecture.md)
+- touching the layout picker or a checkout/mini-cart layout → [docs/knowledge/architecture.md § Layout picker contract](docs/knowledge/architecture.md#layout-picker-contract)
+- changing dark mode → [docs/knowledge/architecture.md § Dark mode](docs/knowledge/architecture.md#dark-mode)
+- changing how the theme finds or installs the companion plugin → [docs/knowledge/architecture.md § Companion plugin](docs/knowledge/architecture.md#companion-plugin-yaycommerce-blocks-for-shadcn-ui)
+- editing `readme.txt`, `style.css` requirements or tags, or packaging a release → [docs/knowledge/known-issues.md](docs/knowledge/known-issues.md)
+<!-- yay:project:end -->
