@@ -19,6 +19,9 @@ class Core {
 		// patterns/ in an unspecified order, so no pattern can depend on
 		// another having been loaded first.
 		require_once __DIR__ . '/Patterns/CheckoutLayout.php';
+		// One color for the whole palette, and the toolbar menu that opens it.
+		require_once __DIR__ . '/SiteColor/Caller.php';
+		require_once __DIR__ . '/AdminBar.php';
 		// The blocks, the section patterns and Shadcn AI all ship with the
 		// YayCommerce Blocks for Shadcn UI plugin; this only asks for it when missing.
 		require_once __DIR__ . '/BlocksPlugin/Caller.php';

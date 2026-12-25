@@ -1,0 +1,113 @@
+/* Site color: the panel in the Site Editor. */
+
+.shadcn-site-color {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.shadcn-site-color p {
+  margin: 0;
+}
+
+.shadcn-site-color h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.shadcn-site-color .components-notice {
+  margin: 0;
+}
+
+.shadcn-site-color__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.shadcn-site-color__swatch {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.shadcn-site-color__swatch.is-any:not(.is-on) {
+  background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+}
+
+.shadcn-site-color__swatch.is-on,
+.shadcn-site-color__swatch:focus-visible {
+  outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+  outline-offset: 2px;
+}
+
+.shadcn-site-color__code {
+  margin-top: 10px !important;
+  font-family: monospace;
+}
+
+.shadcn-site-color__bases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.shadcn-site-color__base {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shadcn-site-color__base span {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.shadcn-site-color__base.is-on,
+.shadcn-site-color__base:focus-visible {
+  border-color: var(--wp-admin-theme-color, #3858e9);
+  outline: 0;
+  box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+.shadcn-site-color__base:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.shadcn-site-color__choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.shadcn-site-color__choice .components-button {
+  justify-content: center;
+}
+
+.shadcn-site-color__hint {
+  color: #757575;
+  font-size: 12px;
+}
+
+.shadcn-site-color__actions {
+  display: flex;
+  gap: 8px;
+}

@@ -45,6 +45,7 @@ Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark 
 | `functions.php` | Boot: `vendor/autoload.php`, then `inc/Core.php`, `inc/DarkMode.php`, `inc/Integrations.php` |
 | `inc/` | PSR-4 `Shadcn\`. Feature classes are singletons that start themselves when their file is required |
 | `inc/BlockSettings/` | Editor extensions: `ButtonSize/`, `HoverSettings/`, `LayoutPicker/` (PHP `Caller.php` + plain `wp.*` `script.js`) |
+| `inc/SiteColor/`, `inc/AdminBar.php` | One color for the whole palette (Site Editor panel, panel on the page) and the "Edit with Shadcn" toolbar menu |
 | `inc/BlocksPlugin/` | Install/activate prompt and editor one-click setup for the companion plugin |
 | `patterns/` | 40 patterns (`shadcn/<file>`). `checkout-*` and `mini-cart-*` are layout-picker-only |
 | `templates/`, `parts/` | 18 block templates (incl. WooCommerce) and 4 template parts |

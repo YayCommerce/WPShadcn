@@ -1,6 +1,6 @@
 ---
 horizon: 2027-06-21
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 # Roadmap: Shadcn
 
@@ -14,7 +14,7 @@ For: small businesses and freelancers building a site today, Free. Must-have: in
 
 | Version | Missions | Items | Dev-days left |
 |---|---|---|---|
-| [1.2.1](v1.2.1.md) | Honest listing | 3 items: 0 open, 0 in progress, 3 shipped, 0 dropped | 0 |
-| [1.3.0](v1.3.0.md) | A page in a minute | 1 item: 1 open, 0 in progress, 0 shipped, 0 dropped | 1.5 |
+| [1.3.0](v1.3.0.md) | Honest listing | 4 items: 0 open, 0 in progress, 4 shipped, 0 dropped | 0 |
+| [1.4.0](v1.4.0.md) | A page in a minute | 1 item: 1 open, 0 in progress, 0 shipped, 0 dropped | 1.5 |
 | [Later](later.md) | - | 2 items: 2 open, 0 in progress, 0 shipped, 0 dropped | 2.5 |
 <!-- yay:roadmap-index:end -->

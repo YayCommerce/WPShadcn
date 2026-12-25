@@ -1,6 +1,6 @@
 ---
 area: architecture
-updated: 2026-12-21
+updated: 2026-12-26
 updated_ref: dc89996
 covers: [functions.php, inc/, assets/, theme.json, style.css, templates/, parts/, patterns/, styles/]
 ---
@@ -19,6 +19,7 @@ Shadcn is a free block (FSE) theme. Its main file is `style.css` (theme header, 
    - `inc/Core/Blocks.php`: on `init` (priority 1) registers the `shadcn` and `shadcn-banner` pattern categories (filterable, see [helpers.md](helpers.md#hooks-the-theme-exposes)), then requires `inc/BlockSettings/BlockSettingsBootstrap.php` and `inc/Blocks/SvgImage/Caller.php`.
    - `inc/Core/Patterns.php`: registers one PHP pattern, `shadcn/banner-heading`.
    - `inc/Patterns/CheckoutLayout.php`: shared markup builder for the checkout layout patterns. It is loaded here, not from a pattern file, because WordPress loads `patterns/` in no fixed order (comment in `inc/Core.php`).
+   - `inc/SiteColor/Caller.php` and `inc/AdminBar.php`: the site color and the toolbar menu (below).
    - `inc/BlocksPlugin/Caller.php`: the companion-plugin prompt (below).
 3. `inc/DarkMode.php`: enqueues `style.css` (handle `shadcn-style`) and `assets/js/dark-mode.js`, and adds the `dark` class server side.
 4. `inc/Integrations.php` → `inc/Integrations/WooCommerce.php`: enqueues the WooCommerce stylesheets.
@@ -43,6 +44,13 @@ Each pattern's docblock carries `AI Hint: <one sentence>`. The theme itself neve
 
 - **Section patterns** (`hero-*`, `features-*`, `incentives-*`, `logo-*`, `testimonial-12`, `cta-*`, `blog-1`, `404-*`, `header-*`, `footer-*`): in the inserter under `shadcn` plus a topic category.
 - **Layout patterns** (`checkout-*`, `mini-cart-*`): `Inserter: no`. Only the layout picker uses them. 16 patterns are `Inserter: no`, these 12 plus the four `template-*` patterns that templates embed.
+
+## Toolbar (`inc/AdminBar.php`)
+On the site, "Edit with Shadcn" takes in WordPress' `site-editor` and `edit` nodes (same ids, new parent) and Site Color. Posts of another editor, such as products, and categories keep their own Edit button.
+
+## Site color (`inc/SiteColor/`)
+One color → the whole palette. `palette.js` (no WordPress, runs in Node) makes the colors; `TONES` holds Shadcn's base colors for the grays (stored as `grays`; "plain" is Neutral, "tinted" follows the main color); `settings.js` turns a choice into global settings, for both panels: `page.js` on the site, opened from the toolbar, main color only, in a shadow root and only loaded for users who can edit the theme (a color being tried lives in `sessionStorage` and is set by a script in the head), and `script.js`, the Site Editor panel and stores them in the user's global styles: the light palette as `settings.color.palette.theme`, everything else in `settings.custom.siteColor` (`seed`, `grays`, `light`, `dark`). `Caller` prints what WordPress doesn't: border, ring, sidebar and all dark colors, over the theme's `:root` and `.dark`. The editor gets the same from `inc/SiteColor/editor.css` (dark and text) and `assets/css/editor-style.css` (light border, input, ring and sidebar), which must never set a palette color themselves. `primary-text` is the primary color where it is text; `TEXT_RULES` and the editor stylesheet say where, change them together.
+- The color being tried is in `document.adoptedStyleSheets`, not a `<style>`: when a list or product collection loads its next page without a reload, WordPress' interactivity router turns off every style the new page doesn't have and turns the saved color on again. `hold()` in `page.js` keeps the saved one off while another is tried.
 
 ## Block settings (editor extensions)
 
