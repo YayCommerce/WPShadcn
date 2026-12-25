@@ -12,12 +12,12 @@
     "free"
   ],
   "requires": {
-    "php": "5.3",
-    "wp": "6.4",
+    "php": "7.4",
+    "wp": "7.0",
     "wc": null
   },
   "tested": {
-    "wp": "7.1",
+    "wp": "7.2",
     "wc": null
   },
   "git": {

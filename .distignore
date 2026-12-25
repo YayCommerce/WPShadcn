@@ -26,3 +26,9 @@ plans/
 CLAUDE.md
 repomix-output.xml
 .repomixignore
+.DS_Store
+.qoder/
+.yay/
+.github/
+REVIEW.md
+README.md

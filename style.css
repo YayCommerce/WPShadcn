@@ -4,14 +4,14 @@ Theme URI: https://github.com/YayCommerce/WPShadcn
 Author: YayCommerce
 Author URI: https://yaycommerce.com
 Description: A modern WordPress FSE theme inspired by Shadcn UI design system with light/dark mode support. Features clean, accessible design with customizable components and blocks.
-Requires at least: 6.4
-Tested up to: 7.1
-Requires PHP: 5.3
-Version: 1.2.0
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: shadcn
-Tags: full-site-editing, custom-colors, custom-logo, custom-menu, editor-style, featured-images, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-patterns, block-styles, style-variations, blog, portfolio, news, one-column, two-columns, three-columns, four-columns, left-sidebar, right-sidebar, grid-layout, flexible-header, footer-widgets, full-width-template
+Tags: full-site-editing, custom-colors, custom-logo, editor-style, featured-images, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-patterns, block-styles, blog, portfolio, news, one-column, two-columns, three-columns, four-columns, grid-layout, flexible-header, full-width-template
 */
 
 /* ==========================================================================

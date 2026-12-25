@@ -54,11 +54,11 @@ Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark 
 
 ## Commands
 - `composer install`: builds `vendor/autoload.php`, which `functions.php` requires. A fresh clone fatals without it.
-- `bash BUILD-RELEASE.sh`: zips the working tree minus `.distignore` into `release/shadcn-<version>.zip`. Run it from the theme root; it doesn't run Composer.
+- `bash BUILD-RELEASE.sh`: zips the working tree minus `.distignore` into `release/shadcn-<version>.zip`. It runs Composer only when `vendor/autoload.php` is missing.
 - No lint, test or build step: JS and CSS ship as written.
 
 ## Hard rules
-1. The code needs PHP 7.1 (`private const`), though `style.css`, `readme.txt` and `.yay/config.json` say 5.3. Don't add syntax newer than 7.1 until the floor is settled ([known-issues.md](docs/knowledge/known-issues.md#open-questions)).
+1. PHP 7.4 floor, WordPress 7.0 floor (the header's light/dark button needs `core/icon`).
 2. Every pattern keeps an `AI Hint:` header. The companion plugin's Shadcn AI reads it, and a pattern without one is invisible to it.
 3. Don't rename `checkout-*` / `mini-cart-*` pattern files: the layout class (`is-<slug>`) comes from the slug, and existing sites' markup uses it.
 4. Checkout layouts go through `CheckoutLayout::render()` with the full block tree and every root attribute, or WooCommerce re-adds blocks and old attributes linger.
