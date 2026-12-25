@@ -16,14 +16,18 @@ echo -e "${BLUE}  Shadcn WordPress Theme - Release Builder${NC}"
 echo -e "${BLUE}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 
-echo "Generating build directory..."
-rm -rf "$(pwd)/release"
-mkdir -p "$(pwd)/release"
-
 # Get theme directory
 THEME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THEME_NAME="shadcn"
 BUILD_DIR="$THEME_DIR/release"
+
+echo "Generating build directory..."
+rm -rf "$BUILD_DIR"
+
+# functions.php loads vendor/autoload.php, which git ignores.
+if [ ! -f "$THEME_DIR/vendor/autoload.php" ]; then
+    composer install --no-dev --working-dir="$THEME_DIR"
+fi
 
 # Extract version from style.css
 if [ -f "$THEME_DIR/style.css" ]; then

@@ -2,9 +2,9 @@
 
 A modern, lightweight WordPress theme built with Shadcn UI components and contemporary web technologies.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.2.1-blue)
 ![License](https://img.shields.io/badge/license-GPL%20v3+-green)
-![WordPress](https://img.shields.io/badge/WordPress-6.4+-blue)
+![WordPress](https://img.shields.io/badge/WordPress-7.0+-blue)
 ![PHP](https://img.shields.io/badge/PHP-7.4+-purple)
 
 ## 🎨 Description
@@ -26,7 +26,7 @@ WP Shadcn is designed for developers and content creators who value clean code a
 
 ## 📋 Requirements
 
-- **WordPress:** 6.4 or higher
+- **WordPress:** 7.0 or higher
 - **PHP:** 7.4 or higher
 
 ## 🚀 Installation

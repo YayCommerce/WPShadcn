@@ -4,7 +4,7 @@
   "prefer-dist": true,
   "optimize-autoloader": true,
   "require": {
-    "php": ">=7.0"
+    "php": ">=7.4"
   },
   "config": {},
   "autoload": {

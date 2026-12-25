@@ -3,9 +3,10 @@ Contributors: yaycommerce
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: blog, block-patterns, full-site-editing
-Tested up to: 7.1
-Requires PHP: 5.3
-Stable tag: 1.2.0
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.2.1
 
 WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI components and contemporary web technologies.
 
@@ -30,14 +31,14 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 
 1. Upload the `shadcn` folder to your WordPress themes directory (usually `/wp-content/themes/`)
 2. Go to Appearance > Themes in the WordPress admin dashboard
-3. Find "WP Shadcn" and click "Activate"
+3. Find "Shadcn" and click "Activate"
 4. (Optional) Go to Appearance > Editor to adjust theme settings
 
 == Getting Started ==
 
-2. **Configure Theme Settings**: Adjust header and footer content through the WordPress Site Editor
-3. **Create Content**: Use the included block patterns for quick page creation
-4. **Dark Mode**: The theme includes built-in dark mode support that respects user preferences
+1. **Configure Theme Settings**: Adjust header and footer content through the WordPress Site Editor
+2. **Create Content**: Use the included block patterns for quick page creation
+3. **Dark Mode**: The theme includes built-in dark mode support that respects user preferences
 
 == Frequently Asked Questions ==
 
@@ -45,7 +46,7 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 A: Yes! The theme includes built-in dark mode support that automatically detects user system preferences.
 
 **Q: Can I customize the colors?**
-A: Yes, you can customize colors through the WordPress Customizer (Appearance > Customize).
+A: Yes, in the Site Editor: Appearance > Editor > Styles > Colors.
 
 **Q: Is this theme SEO friendly?**
 A: Yes, the theme follows WordPress best practices and semantic HTML standards for better SEO.
@@ -54,6 +55,13 @@ A: Yes, the theme follows WordPress best practices and semantic HTML standards f
 A: When creating or editing pages/posts, look for the "Patterns" section in the Block Editor to insert pre-designed content blocks.
 
 == Changelog ==
+
+= 1.2.1 =
+Now requires WordPress 7.0 and PHP 7.4 or later. The light and dark mode button in the header needs a block that older WordPress versions don't have.
+
+* Fixed: The install button for the blocks plugin, in the admin notice and in the block editor, looks for the plugin under its current name, YayCommerce Blocks for Shadcn UI. It asked for the old name before and could not find it.
+* Updated: Tested with WordPress 7.2.
+* Updated: The theme's tags, FAQ and license text describe what the theme really has.
 
 = 1.2.0 =
 * Added: Layout picker for the Mini-Cart and Checkout blocks. Select the block in the editor and use "Change layout" in its toolbar to browse the layouts and apply one.
@@ -120,7 +128,7 @@ For support, questions, or to report bugs, please contact the theme author or vi
 
 == License ==
 
-This theme is licensed under the GNU General Public License v2 or later.
+This theme is licensed under the GNU General Public License v3 or later.
 
 == Copyright ==
 WP Shadcn Theme, Copyright 2025 WPShadcn.
