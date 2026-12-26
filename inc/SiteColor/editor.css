@@ -24,7 +24,7 @@
   --wp--preset--color--secondary: var(--wp--custom--site-color--dark--secondary, #262626);
   --wp--preset--color--secondary-foreground: var(--wp--custom--site-color--dark--secondary-foreground, #fafafa);
   --wp--preset--color--muted: var(--wp--custom--site-color--dark--muted, #262626);
-  --wp--preset--color--muted-foreground: var(--wp--custom--site-color--dark--muted-foreground, #a1a1a1);
+  --wp--preset--color--muted-foreground: var(--wp--custom--site-color--dark--muted-foreground, #adadad);
   --wp--preset--color--accent: var(--wp--custom--site-color--dark--accent, #404040);
   --wp--preset--color--accent-foreground: var(--wp--custom--site-color--dark--accent-foreground, #fafafa);
   --wp--preset--color--destructive: var(--wp--custom--site-color--dark--destructive, #ff6467);

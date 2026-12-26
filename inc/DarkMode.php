@@ -38,8 +38,9 @@ class DarkMode {
 			'shadcn-dark-mode',
 			'shadcn',
 			array(
-				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'shadcn_nonce' ),
+				'ajax_url'        => admin_url( 'admin-ajax.php' ),
+				'nonce'           => wp_create_nonce( 'shadcn_nonce' ),
+				'dark_mode_label' => __( 'Dark mode', 'shadcn' ),
 			)
 		);
 	}

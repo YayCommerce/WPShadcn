@@ -58,10 +58,14 @@
 
     // Update toggle state without touching the element's own markup
     function updateToggleButton(isDark) {
-        const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-
         document.querySelectorAll('.dark-mode-toggle').forEach(function(toggle) {
-            toggle.setAttribute('aria-label', label);
+            // The Icon block prints a plain element, which a keyboard can't reach
+            // and a screen reader can't name.
+            if (toggle.tagName !== 'BUTTON') {
+                toggle.setAttribute('role', 'button');
+                toggle.setAttribute('tabindex', '0');
+            }
+            toggle.setAttribute('aria-label', window.shadcn?.dark_mode_label || 'Dark mode');
             toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         });
     }
