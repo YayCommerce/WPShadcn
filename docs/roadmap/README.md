@@ -15,6 +15,6 @@ For: small businesses and freelancers starting a new site, Free. Must-have: inst
 | Version | Missions | Items | Dev-days left |
 |---|---|---|---|
 | [1.3.0](v1.3.0.md) | Honest listing | 4 items: 0 open, 0 in progress, 4 shipped, 0 dropped | 0 |
-| [1.4.0](v1.4.0.md) | A website from one sentence, A shop from one sentence | 5 items: 1 open, 0 in progress, 4 done, 0 shipped, 0 dropped | 1 |
+| [1.4.0](v1.4.0.md) | A website from one sentence, A shop from one sentence | 5 items: 0 open, 0 in progress, 5 done, 0 shipped, 0 dropped | 0 |
 | [Later](later.md) | - | 1 item: 0 open, 0 in progress, 0 shipped, 1 dropped | 0 |
 <!-- yay:roadmap-index:end -->
