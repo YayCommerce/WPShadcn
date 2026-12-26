@@ -614,3 +614,12 @@ WooCommerce Checkout Block Styles
 .wc-block-components-order-summary .wc-block-components-order-summary-item:last-child {
   border-bottom: none;
 }
+
+/* Product - Buy card: the card stays in view beside a long gallery. */
+@media screen and (min-width: 782px) {
+  .shadcn-sticky {
+    align-self: flex-start;
+    position: sticky;
+    top: calc(var(--wp-admin--admin-bar--height, 0px) + 1.5rem);
+  }
+}

@@ -3,6 +3,7 @@
  * Title: Header 1
  * Slug: shadcn/header-1
  * Categories: shadcn, header
+ * Block Types: core/template-part/header
  * Description: A header with logo, title, tagline, dark mode toggle, navigation, and customer account and mini cart.
  * AI Hint: Site header bar with logo, navigation, dark-mode toggle, account and mini-cart icons; best for WooCommerce storefronts.
  */

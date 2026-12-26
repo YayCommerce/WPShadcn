@@ -22,10 +22,12 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 * Clean and semantic HTML
 * Performance optimized
 * Built with Shadcn UI principles
+* A website from one sentence: with the free plugin YayCommerce Blocks for Shadcn UI, describe your business and get the pages, the menu and the look. You see everything before it goes live
 * Site Color: one color restyles the whole site, tried on the page itself before you save
 * Customizable color palette
 * Full-width and centered layout options
-* Footer and header customization
+* 6 headers and 3 footers with your own menu, for phones and dark mode too
+* With WooCommerce: 4 product page and 4 shop page layouts, 6 checkout and 6 cart drawer layouts
 * Custom block patterns for quick content creation
 
 == Installation ==
@@ -45,6 +47,9 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 
 **Q: Does this theme support dark mode?**
 A: Yes! The theme includes built-in dark mode support that automatically detects user system preferences.
+
+**Q: How do I get a website from one sentence?**
+A: Activate the theme and click "Install and start" in the notice. It installs the free plugin YayCommerce Blocks for Shadcn UI from WordPress.org and asks what your site is about. The plugin uses an AI service and sends nothing before you agree.
 
 **Q: Can I customize the colors?**
 A: Yes. Open "Edit with Shadcn > Site Color" in the toolbar while you look at your site, or Appearance > Site Color, and pick one color: buttons, cards, borders, backgrounds and dark mode follow. Single colors are under Appearance > Editor > Styles > Colors.

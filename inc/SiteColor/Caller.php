@@ -98,7 +98,11 @@ class Caller {
 		return wp_get_theme( get_template() )->get( 'Version' );
 	}
 
-	private static function register_shared() {
+	/**
+	 * The scripts that work out a palette. Public: Shadcn AI offers the colors
+	 * for a new site too.
+	 */
+	public static function register_shared() {
 		$url = get_template_directory_uri() . '/inc/SiteColor/';
 		wp_register_script( 'shadcn-palette', $url . 'palette.js', array(), self::version(), true );
 		wp_register_script( 'shadcn-site-color-settings', $url . 'settings.js', array( 'shadcn-palette', 'wp-i18n' ), self::version(), true );

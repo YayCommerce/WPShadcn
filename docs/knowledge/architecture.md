@@ -15,7 +15,7 @@ Shadcn is a free block (FSE) theme. Its main file is `style.css` (theme header, 
 `functions.php` loads in this order:
 
 1. `vendor/autoload.php`, the Composer PSR-4 map `Shadcn\` → `inc/` (`composer.json`). `vendor/` is gitignored, so a fresh checkout fatals until `composer install` runs. The autoloader is what finds `Shadcn\Traits\SingletonTrait` and `Shadcn\Interfaces\BlockSettingsInterface`; nothing `require`s them.
-2. `inc/Core.php`: theme supports (`after_setup_theme`), the editor stylesheet `assets/css/editor-style.css`, and starter content. It also requires:
+2. `inc/Core.php`: theme supports (`after_setup_theme`), and the editor stylesheet `assets/css/editor-style.css`. It also requires:
    - `inc/Core/Blocks.php`: on `init` (priority 1) registers the `shadcn` and `shadcn-banner` pattern categories (filterable, see [helpers.md](helpers.md#hooks-the-theme-exposes)), then requires `inc/BlockSettings/BlockSettingsBootstrap.php` and `inc/Blocks/SvgImage/Caller.php`.
    - `inc/Core/Patterns.php`: registers one PHP pattern, `shadcn/banner-heading`.
    - `inc/Patterns/CheckoutLayout.php`: shared markup builder for the checkout layout patterns. It is loaded here, not from a pattern file, because WordPress loads `patterns/` in no fixed order (comment in `inc/Core.php`).
@@ -32,7 +32,7 @@ Every class uses `SingletonTrait` and instantiates itself on the last line of it
 |---|---|
 | `templates/` | 18 block templates, including WooCommerce ones (`archive-product.html`, `single-product.html`, `taxonomy-product_*.html`, `page-cart.html`, `page-checkout.html`, `order-confirmation.html`, `product-search-results.html`) and `coming-soon.html` |
 | `parts/` | `header`, `footer`, `checkout-header`, `checkout-footer`, declared in `theme.json` → `templateParts`. Parts embed patterns (`parts/checkout-header.html` uses `shadcn/header-2`) |
-| `patterns/` | 40 file-based patterns, slug `shadcn/<file>`. Every one has an `AI Hint:` header line |
+| `patterns/` | 54 file-based patterns, slug `shadcn/<file>`. Every one has an `AI Hint:` header line |
 | `styles/blocks/*.json` | 8 block style variations (badge, card group, button variants, pill navigation), each with `blockTypes`. There are no global style variations (`styles/*.json`) |
 | `theme.json` | `version: 3`, palette, typography, spacing, template parts |
 
@@ -43,7 +43,9 @@ Each pattern's docblock carries `AI Hint: <one sentence>`. The theme itself neve
 ### Pattern families
 
 - **Section patterns** (`hero-*`, `features-*`, `incentives-*`, `logo-*`, `testimonial-12`, `cta-*`, `blog-1`, `404-*`, `header-*`, `footer-*`): in the inserter under `shadcn` plus a topic category.
-- **Layout patterns** (`checkout-*`, `mini-cart-*`): `Inserter: no`. Only the layout picker uses them. 16 patterns are `Inserter: no`, these 12 plus the four `template-*` patterns that templates embed.
+- **Layout patterns** (`checkout-*`, `mini-cart-*`): `Inserter: no`. Only the layout picker uses them. 22 patterns are `Inserter: no`: these 12, the four `template-*` patterns that templates embed, and the six page layouts below.
+- **Page layouts** (`product-*`, `shop-*`): whole templates with `Template Types`, offered under a template's Design in the Site Editor, and by Shadcn AI for a new shop.
+- **Headers and footers** (`header-<n>`, `footer-<n>`): `Block Types: core/template-part/header|footer`, so "Replace" offers them. Shadcn AI finds them by these names, gives their Navigation block the new menu and points the `site-cta` button at the contact page. `header-7` and the others state `customer-account` themselves and list it under `ignoredHookedBlocks`, or WooCommerce adds a second one.
 
 ## Toolbar (`inc/AdminBar.php`)
 On the site, "Edit with Shadcn" takes in WordPress' `site-editor` and `edit` nodes (same ids, new parent) and Site Color. Posts of another editor, such as products, and categories keep their own Edit button.
@@ -78,7 +80,7 @@ One color → the whole palette. `palette.js` (no WordPress, runs in Node) makes
 - State: `localStorage` key `shadcn_dark_mode` (`'true'`/`'false'`) and cookie `shadcn-theme-mode` (`dark`/`light`).
 - `DarkMode::add_dark_mode_sync()` prints an inline script at `wp_head` priority 1 that copies localStorage, or the system preference, into the cookie.
 - `DarkMode::html_classes()` (`language_attributes` filter) adds `class="dark" style="color-scheme: dark;"` to `<html>` when the cookie says dark, on the front end only. This is what avoids the flash on load.
-- `assets/js/dark-mode.js` binds every `.dark-mode-toggle` element. The toggle in `patterns/header-1.php` and `patterns/header-2.php` is `<!-- wp:icon {"icon":"core/styles","className":"dark-mode-toggle"} /-->`.
+- `assets/js/dark-mode.js` binds every `.dark-mode-toggle` element. The toggle in `patterns/header-*.php` is `<!-- wp:icon {"icon":"core/styles","className":"dark-mode-toggle"} /-->`.
 - Dark colours are CSS custom properties under `.dark` in `style.css` and `assets/css/woocommerce.css`.
 
 ## WooCommerce
@@ -90,10 +92,10 @@ One color → the whole palette. `palette.js` (no WordPress, runs in Node) makes
 The section blocks, extra patterns and Shadcn AI ship in a separate plugin (repo `wpshadcn-blocks`, main file yaycommerce-blocks-for-shadcn-ui.php). The theme works without it. `inc/BlocksPlugin/Caller.php`:
 
 - **Detects it** by the constant `SHADCN_BLOCKS_VERSION` (defined by the plugin when it loads) for "active", and by scanning `get_plugins()` for the basename yaycommerce-blocks-for-shadcn-ui.php for "installed", whatever its folder is called.
-- **Admin notice** on the dashboard, themes, plugins and plugin-install screens: an install or activate button, shown only to users with `install_plugins` / `activate_plugins`.
-- **Editor one-click setup**: when the plugin is inactive, enqueues `inc/BlocksPlugin/editor-setup-script.js`, which registers a `shadcn-ai` editor plugin whose modal installs it from WordPress.org and activates it via AJAX action `shadcn_ai_install_blocks` (nonce and capability checked in `ajax_install_blocks()`). The plugin registers the same `shadcn-ai` name, which is why the theme never enqueues this script while the plugin is active.
+- **Admin notice** on the dashboard, themes, plugins and plugin-install screens: one button (`admin_post_shadcn_start_site`) that installs and activates the plugin and goes on to its "Describe your site" window, shown only to users with `install_plugins` / `activate_plugins`. A host that asks for FTP details gets WordPress' own install screen instead.
+- **Editor one-click setup**: when the plugin is inactive, enqueues `inc/BlocksPlugin/editor-setup-script.js`, which registers a `shadcn-ai` editor plugin whose modal installs it from WordPress.org and activates it via AJAX action `shadcn_ai_install_blocks` (nonce checked in `ajax_install_blocks()`, capabilities in `set_up()`). The plugin registers the same `shadcn-ai` name, which is why the theme never enqueues this script while the plugin is active.
 - `PLUGIN_SLUG` (`yaycommerce-blocks-for-shadcn-ui`) must match the plugin's wp.org slug and `PLUGIN_SLUG` in its release.sh. Renaming either side breaks install.
 
 ## Storage
 
-The theme stores no options, meta or tables of its own. Its only state is the dark-mode cookie and localStorage key above, plus starter content (`Core::starter_content_setup()`).
+The theme stores no options, meta or tables of its own. Its only state is the dark-mode cookie and localStorage key above.
