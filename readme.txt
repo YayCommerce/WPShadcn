@@ -6,7 +6,7 @@ Tags: blog, block-patterns, full-site-editing
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 
 WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI components and contemporary web technologies.
 
@@ -61,6 +61,16 @@ A: Yes, the theme follows WordPress best practices and semantic HTML standards f
 A: When creating or editing pages/posts, look for the "Patterns" section in the Block Editor to insert pre-designed content blocks.
 
 == Changelog ==
+
+= 1.4.0 =
+A website from one sentence, together with YayCommerce Blocks for Shadcn UI 1.3.0.
+
+* Added: 5 headers - Centered, Menu in the middle, With a top bar, Floating and Shop. They show your own menu, on phones and in dark mode too.
+* Added: 3 footers with your own menu - Centered, Brand and menu, and Colored.
+* Added: 3 product page and 3 shop page layouts for WooCommerce.
+* Added: One button in the notice installs the free blocks plugin and opens "Describe my site".
+* Updated: New screenshot.
+* Removed: The starter content, which was made for classic themes and never showed.
 
 = 1.3.0 =
 Now requires WordPress 7.0 and PHP 7.4 or later. The light and dark mode button in the header needs a block that older WordPress versions don't have.
