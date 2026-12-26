@@ -92,8 +92,8 @@ One color → the whole palette. `palette.js` (no WordPress, runs in Node) makes
 The section blocks, extra patterns and Shadcn AI ship in a separate plugin (repo `wpshadcn-blocks`, main file yaycommerce-blocks-for-shadcn-ui.php). The theme works without it. `inc/BlocksPlugin/Caller.php`:
 
 - **Detects it** by the constant `SHADCN_BLOCKS_VERSION` (defined by the plugin when it loads) for "active", and by scanning `get_plugins()` for the basename yaycommerce-blocks-for-shadcn-ui.php for "installed", whatever its folder is called.
-- **Admin notice** on the dashboard, themes, plugins and plugin-install screens: an install or activate button, shown only to users with `install_plugins` / `activate_plugins`.
-- **Editor one-click setup**: when the plugin is inactive, enqueues `inc/BlocksPlugin/editor-setup-script.js`, which registers a `shadcn-ai` editor plugin whose modal installs it from WordPress.org and activates it via AJAX action `shadcn_ai_install_blocks` (nonce and capability checked in `ajax_install_blocks()`). The plugin registers the same `shadcn-ai` name, which is why the theme never enqueues this script while the plugin is active.
+- **Admin notice** on the dashboard, themes, plugins and plugin-install screens: one button (`admin_post_shadcn_start_site`) that installs and activates the plugin and goes on to its "Describe your site" window, shown only to users with `install_plugins` / `activate_plugins`. A host that asks for FTP details gets WordPress' own install screen instead.
+- **Editor one-click setup**: when the plugin is inactive, enqueues `inc/BlocksPlugin/editor-setup-script.js`, which registers a `shadcn-ai` editor plugin whose modal installs it from WordPress.org and activates it via AJAX action `shadcn_ai_install_blocks` (nonce checked in `ajax_install_blocks()`, capabilities in `set_up()`). The plugin registers the same `shadcn-ai` name, which is why the theme never enqueues this script while the plugin is active.
 - `PLUGIN_SLUG` (`yaycommerce-blocks-for-shadcn-ui`) must match the plugin's wp.org slug and `PLUGIN_SLUG` in its release.sh. Renaming either side breaks install.
 
 ## Storage
