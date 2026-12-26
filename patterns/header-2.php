@@ -3,6 +3,7 @@
  * Title: Header 2
  * Slug: shadcn/header-2
  * Categories: shadcn, header
+ * Block Types: core/template-part/header
  * Description: A header with logo, title, tagline, dark mode toggle, navigation, and customer account and mini cart.
  * AI Hint: Alternate site header with logo, navigation, dark-mode toggle, account and mini cart in a different arrangement; best for storefronts.
  */

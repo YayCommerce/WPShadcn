@@ -278,6 +278,54 @@ fieldset {
 }
 
 /* ==========================================================================
+   Headers
+   ========================================================================== */
+
+.shadcn-header-search {
+  flex: 1 1 auto;
+}
+
+.site-cta {
+  white-space: nowrap;
+}
+
+/* No tagline, no bar. */
+.shadcn-header-topbar:not(:has(.wp-block-site-tagline)) {
+  display: none;
+}
+
+/* On a card the menu and the cart take the card's color. */
+header
+  .has-card-background-color
+  .wp-block-navigation.is-style-pill
+  ul:not(.wp-block-navigation__submenu-container)
+  > .wp-block-navigation-item:not(:hover),
+header .has-card-background-color .wc-block-customer-account__link,
+header .has-card-background-color .wc-block-mini-cart {
+  background-color: transparent;
+}
+
+@media screen and (max-width: 599px) {
+  header .wp-block-buttons:has(.site-cta),
+  header .shadcn-header-search {
+    display: none;
+  }
+}
+
+.wp-block-search__button-inside .wp-block-search__inside-wrapper {
+  background-color: var(--wp--preset--color--background);
+  border: 1px solid var(--wp--preset--color--input);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.wp-block-search__button-inside .wp-block-search__input {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--wp--preset--color--foreground);
+}
+
+/* ==========================================================================
    Pill Navigation Styles
    ========================================================================== */
 

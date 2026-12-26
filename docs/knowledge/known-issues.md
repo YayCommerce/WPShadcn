@@ -27,12 +27,10 @@ None of the configured commands (`composer install`, `bash BUILD-RELEASE.sh`) we
 
 ## Looks wrong, check before "fixing"
 
-- `Core::starter_content_setup()` declares widgets for `sidebar-1`, `panel_1`–`panel_4` theme mods and `top`/`social` menus. The theme registers none of these; it looks copied from a classic theme.
 - `DarkMode::enqueue_scripts()` localizes `shadcn.ajax_url` and a `shadcn_nonce` nonce that `assets/js/dark-mode.js` never reads, and no handler verifies.
 - `inc/Integrations/WooCommerce.php` enqueues the three WooCommerce stylesheets even when WooCommerce is not active.
 - `CLAUDE.md` above the project block still had the previous harness's instructions after the harness install (`dc89996`); they were replaced by this block in the knowledge commit.
 
 ## Open questions
 
-1. Is the classic-theme starter content intentional, or should it be removed or rewritten for a block theme?
-2. Should a `lint` command (phpcs via `tools/`) be added to `.yay/config.json`?
+1. Should a `lint` command (phpcs via `tools/`) be added to `.yay/config.json`?

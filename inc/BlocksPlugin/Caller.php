@@ -35,10 +35,17 @@ class Caller {
 	/** AJAX action and nonce for the editor modal's one-click plugin setup. */
 	const SETUP_ACTION = 'shadcn_ai_install_blocks';
 
+	/** Admin action behind the notice's button: plugin setup, then Shadcn AI. */
+	const START_ACTION = 'shadcn_start_site';
+
+	/** First plugin version that opens Shadcn AI from an address. */
+	const AI_VERSION = '1.2.0';
+
 	protected function __construct() {
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_setup' ) );
 		add_action( 'wp_ajax_' . self::SETUP_ACTION, array( $this, 'ajax_install_blocks' ) );
+		add_action( 'admin_post_' . self::START_ACTION, array( $this, 'handle_start' ) );
 	}
 
 	/**
@@ -98,18 +105,50 @@ class Caller {
 	}
 
 	/**
-	 * One click from the editor modal: make YayCommerce Blocks for Shadcn UI active, installing
-	 * it from WordPress.org first when it is missing entirely.
+	 * One click from the editor modal.
 	 */
 	public function ajax_install_blocks() {
 		check_ajax_referer( self::SETUP_ACTION, 'nonce' );
 
+		$done = $this->set_up();
+		if ( is_wp_error( $done ) ) {
+			wp_send_json_error( $done->get_error_message(), 'forbidden' === $done->get_error_code() ? 403 : 500 );
+		}
+
+		wp_send_json_success();
+	}
+
+	/**
+	 * One click from the notice: the plugin, then its window that asks what the
+	 * site is about.
+	 */
+	public function handle_start() {
+		check_admin_referer( self::START_ACTION );
+
+		$done = $this->set_up();
+		if ( is_wp_error( $done ) ) {
+			wp_die( esc_html( $done->get_error_message() ), '', array( 'back_link' => true ) );
+		}
+
+		// Activating loaded the plugin, so its version is known.
+		$has_ai = defined( 'SHADCN_BLOCKS_VERSION' ) && version_compare( SHADCN_BLOCKS_VERSION, self::AI_VERSION, '>=' );
+		wp_safe_redirect( admin_url( $has_ai ? 'post-new.php?post_type=page&shadcn-ai=homepage' : 'plugins.php' ) );
+		exit;
+	}
+
+	/**
+	 * Make YayCommerce Blocks for Shadcn UI active, installing it from
+	 * WordPress.org first when it is missing entirely.
+	 *
+	 * @return true|\WP_Error
+	 */
+	private function set_up() {
 		$path = $this->installed_path();
 		if (
 			! current_user_can( 'activate_plugins' )
 			|| ( '' === $path && ! current_user_can( 'install_plugins' ) )
 		) {
-			wp_send_json_error( __( 'You are not allowed to manage plugins on this site.', 'shadcn' ), 403 );
+			return new \WP_Error( 'forbidden', __( 'You are not allowed to manage plugins on this site.', 'shadcn' ) );
 		}
 
 		if ( '' === $path ) {
@@ -119,30 +158,20 @@ class Caller {
 
 			$api = plugins_api( 'plugin_information', array( 'slug' => self::PLUGIN_SLUG ) );
 			if ( is_wp_error( $api ) ) {
-				wp_send_json_error( $api->get_error_message(), 500 );
+				return $api;
 			}
 
 			$upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
 			$result   = $upgrader->install( $api->download_link );
-			if ( true !== $result ) {
-				wp_send_json_error(
-					is_wp_error( $result ) ? $result->get_error_message() : __( 'Install failed.', 'shadcn' ),
-					500
-				);
-			}
-
-			$path = $this->installed_path();
+			$path     = true === $result ? $this->installed_path() : '';
 			if ( '' === $path ) {
-				wp_send_json_error( __( 'Install failed.', 'shadcn' ), 500 );
+				return is_wp_error( $result ) ? $result : new \WP_Error( 'install_failed', __( 'Install failed.', 'shadcn' ) );
 			}
 		}
 
 		$activated = activate_plugin( $path );
-		if ( is_wp_error( $activated ) ) {
-			wp_send_json_error( $activated->get_error_message(), 500 );
-		}
 
-		wp_send_json_success();
+		return is_wp_error( $activated ) ? $activated : true;
 	}
 
 	/**
@@ -204,9 +233,7 @@ class Caller {
 		}
 
 		$path   = $this->installed_path();
-		$action = '' === $path
-			? $this->install_action()
-			: $this->activate_action( $path );
+		$action = $this->start_action( $path );
 
 		if ( empty( $action ) ) {
 			// The user cannot install or activate plugins; a button they
@@ -216,8 +243,14 @@ class Caller {
 		?>
 		<div class="notice notice-info">
 			<p>
-				<strong><?php esc_html_e( 'Shadcn', 'shadcn' ); ?>:</strong>
-				<?php esc_html_e( 'Install the YayCommerce Blocks for Shadcn UI plugin to use the theme\'s blocks, section patterns and Shadcn AI.', 'shadcn' ); ?>
+				<strong><?php esc_html_e( 'Describe your site and get a website', 'shadcn' ); ?></strong><br />
+				<?php
+				echo esc_html(
+					'' === $path
+						? __( 'Shadcn AI makes the pages, the menu and the look from what you write. It comes with the free plugin YayCommerce Blocks for Shadcn UI, which this installs from WordPress.org.', 'shadcn' )
+						: __( 'Shadcn AI makes the pages, the menu and the look from what you write. It comes with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
+				);
+				?>
 			</p>
 			<p>
 				<a class="button button-primary" href="<?php echo esc_url( $action['url'] ); ?>">
@@ -229,45 +262,30 @@ class Caller {
 	}
 
 	/**
-	 * Link that installs the plugin from WordPress.org.
+	 * The notice's button.
 	 *
+	 * @param string $path Plugin path, or '' when it isn't installed.
 	 * @return array{url:string,label:string}|array{} Empty when not permitted.
 	 */
-	private function install_action() {
-		if ( ! current_user_can( 'install_plugins' ) ) {
+	private function start_action( $path ) {
+		if ( ! current_user_can( 'activate_plugins' ) || ( '' === $path && ! current_user_can( 'install_plugins' ) ) ) {
 			return array();
 		}
 
-		$url = wp_nonce_url(
-			self_admin_url( 'update.php?action=install-plugin&plugin=' . self::PLUGIN_SLUG ),
-			'install-plugin_' . self::PLUGIN_SLUG
-		);
-
-		return array(
-			'url'   => $url,
-			'label' => __( 'Install YayCommerce Blocks for Shadcn UI', 'shadcn' ),
-		);
-	}
-
-	/**
-	 * Link that activates an already installed copy.
-	 *
-	 * @param string $path Plugin path, e.g. "yaycommerce-blocks-for-shadcn-ui/yaycommerce-blocks-for-shadcn-ui.php".
-	 * @return array{url:string,label:string}|array{} Empty when not permitted.
-	 */
-	private function activate_action( $path ) {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			return array();
+		// A host that asks for FTP details can only do so on WordPress' own screen.
+		if ( '' === $path && 'direct' !== get_filesystem_method( array(), WP_PLUGIN_DIR ) ) {
+			return array(
+				'url'   => wp_nonce_url(
+					self_admin_url( 'update.php?action=install-plugin&plugin=' . self::PLUGIN_SLUG ),
+					'install-plugin_' . self::PLUGIN_SLUG
+				),
+				'label' => __( 'Install YayCommerce Blocks for Shadcn UI', 'shadcn' ),
+			);
 		}
 
-		$url = wp_nonce_url(
-			self_admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $path ) ),
-			'activate-plugin_' . $path
-		);
-
 		return array(
-			'url'   => $url,
-			'label' => __( 'Activate YayCommerce Blocks for Shadcn UI', 'shadcn' ),
+			'url'   => wp_nonce_url( admin_url( 'admin-post.php?action=' . self::START_ACTION ), self::START_ACTION ),
+			'label' => '' === $path ? __( 'Install and start', 'shadcn' ) : __( 'Activate and start', 'shadcn' ),
 		);
 	}
 }
