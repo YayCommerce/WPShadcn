@@ -235,7 +235,7 @@
       light: mode(
         {
           background: 0.995, backgroundTint: 0.02, card: 1, cardTint: 0, popover: 0.985, secondary: 0.965, muted: 0.96,
-          accent: 0.945, code: 0.98, text: 0.16, quiet: 0.54, border: 0.915, ring: 0.7, accentText: 0.35,
+          accent: 0.945, code: 0.98, text: 0.16, quiet: 0.54, border: 0.915, ring: 0.62, accentText: 0.35,
           destructive: "#e7000b", destructiveText: "#fafafa",
         },
         // The user's own color, unless it would vanish on the page.
