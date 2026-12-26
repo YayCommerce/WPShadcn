@@ -6,7 +6,7 @@ Tags: blog, block-patterns, full-site-editing
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 
 WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI components and contemporary web technologies.
 
@@ -22,6 +22,7 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 * Clean and semantic HTML
 * Performance optimized
 * Built with Shadcn UI principles
+* Site Color: one color restyles the whole site, tried on the page itself before you save
 * Customizable color palette
 * Full-width and centered layout options
 * Footer and header customization
@@ -46,7 +47,7 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 A: Yes! The theme includes built-in dark mode support that automatically detects user system preferences.
 
 **Q: Can I customize the colors?**
-A: Yes, in the Site Editor: Appearance > Editor > Styles > Colors.
+A: Yes. Open "Edit with Shadcn > Site Color" in the toolbar while you look at your site, or Appearance > Site Color, and pick one color: buttons, cards, borders, backgrounds and dark mode follow. Single colors are under Appearance > Editor > Styles > Colors.
 
 **Q: Is this theme SEO friendly?**
 A: Yes, the theme follows WordPress best practices and semantic HTML standards for better SEO.
@@ -56,9 +57,12 @@ A: When creating or editing pages/posts, look for the "Patterns" section in the 
 
 == Changelog ==
 
-= 1.2.1 =
+= 1.3.0 =
 Now requires WordPress 7.0 and PHP 7.4 or later. The light and dark mode button in the header needs a block that older WordPress versions don't have.
 
+* Added: Site Color. Pick one color and the buttons, cards, borders, backgrounds and dark mode of the whole site follow. Try it on the page itself, only you see it until you save.
+* Added: Base colors for the grays, as in Shadcn: Neutral, Stone, Zinc, Mauve, Olive, Mist or Taupe, under Appearance > Site Color.
+* Added: "Edit with Shadcn" in the toolbar, one menu for the page, its template and the site color.
 * Fixed: The install button for the blocks plugin, in the admin notice and in the block editor, looks for the plugin under its current name, YayCommerce Blocks for Shadcn UI. It asked for the old name before and could not find it.
 * Updated: Tested with WordPress 7.2.
 * Updated: The theme's tags, FAQ and license text describe what the theme really has.

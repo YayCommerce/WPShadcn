@@ -1,0 +1,74 @@
+/* Site color in the editor's canvas. The light border, input, ring and sidebar
+   colors are in assets/css/editor-style.css. */
+
+.editor-styles-wrapper {
+  /* The primary color as text, stronger when it is pale. */
+  --wp--preset--color--primary-text: var(
+    --wp--custom--site-color--light--primary-text,
+    var(--wp--preset--color--primary)
+  );
+}
+
+/* Dark in the canvas, switched on in the Site color panel. The second values
+   repeat the theme's `.dark`, which the editor doesn't load. */
+.editor-styles-wrapper[data-site-color-mode="dark"],
+.editor-styles-wrapper[data-site-color-mode="dark"] .block-editor-block-list__layout {
+  --wp--preset--color--background: var(--wp--custom--site-color--dark--background, #0a0a0a);
+  --wp--preset--color--foreground: var(--wp--custom--site-color--dark--foreground, #fafafa);
+  --wp--preset--color--card: var(--wp--custom--site-color--dark--card, #171717);
+  --wp--preset--color--card-foreground: var(--wp--custom--site-color--dark--card-foreground, #fafafa);
+  --wp--preset--color--popover: var(--wp--custom--site-color--dark--popover, #262626);
+  --wp--preset--color--popover-foreground: var(--wp--custom--site-color--dark--popover-foreground, #fafafa);
+  --wp--preset--color--primary: var(--wp--custom--site-color--dark--primary, #e5e5e5);
+  --wp--preset--color--primary-foreground: var(--wp--custom--site-color--dark--primary-foreground, #171717);
+  --wp--preset--color--secondary: var(--wp--custom--site-color--dark--secondary, #262626);
+  --wp--preset--color--secondary-foreground: var(--wp--custom--site-color--dark--secondary-foreground, #fafafa);
+  --wp--preset--color--muted: var(--wp--custom--site-color--dark--muted, #262626);
+  --wp--preset--color--muted-foreground: var(--wp--custom--site-color--dark--muted-foreground, #a1a1a1);
+  --wp--preset--color--accent: var(--wp--custom--site-color--dark--accent, #404040);
+  --wp--preset--color--accent-foreground: var(--wp--custom--site-color--dark--accent-foreground, #fafafa);
+  --wp--preset--color--destructive: var(--wp--custom--site-color--dark--destructive, #ff6467);
+  --wp--preset--color--border: var(--wp--custom--site-color--dark--border, rgba(255, 255, 255, 0.1));
+  --wp--preset--color--input: var(--wp--custom--site-color--dark--input, rgba(255, 255, 255, 0.15));
+  --wp--preset--color--ring: var(--wp--custom--site-color--dark--ring, rgb(115, 115, 115));
+  --wp--preset--color--sidebar: var(--wp--custom--site-color--dark--sidebar, #171717);
+  --wp--preset--color--sidebar-foreground: var(--wp--custom--site-color--dark--sidebar-foreground, #fafafa);
+  --wp--preset--color--sidebar-primary: var(--wp--custom--site-color--dark--sidebar-primary, #1447e6);
+  --wp--preset--color--sidebar-primary-foreground: var(--wp--custom--site-color--dark--sidebar-primary-foreground, #fafafa);
+  --wp--preset--color--sidebar-accent: var(--wp--custom--site-color--dark--sidebar-accent, #262626);
+  --wp--preset--color--sidebar-accent-foreground: var(--wp--custom--site-color--dark--sidebar-accent-foreground, #fafafa);
+  --wp--preset--color--sidebar-border: var(--wp--custom--site-color--dark--sidebar-border, rgba(255, 255, 255, 0.1));
+  --wp--preset--color--sidebar-ring: var(--wp--custom--site-color--dark--sidebar-ring, #525252);
+  --wp--preset--color--code: var(--wp--custom--site-color--dark--code, #161616);
+  --wp--preset--color--primary-text: var(
+    --wp--custom--site-color--dark--primary-text,
+    var(--wp--preset--color--primary)
+  );
+  --wp--preset--color--code-foreground: var(--wp--custom--site-color--dark--code-foreground, #a1a1a2);
+}
+
+/* As TEXT_RULES in Caller.php. Links in running text only: every
+   rule here weighs more than on the site, and the site's title, menus and
+   links with a color of their own must keep theirs. */
+.editor-styles-wrapper
+  :where(p:not(.wp-block-site-title, .has-link-color), .wp-block-list)
+  a:where(:not(.wp-element-button)) {
+  color: var(--wp--preset--color--primary-text);
+}
+.editor-styles-wrapper .has-primary-color:not(.has-background) {
+  color: var(--wp--preset--color--primary-text) !important;
+}
+.editor-styles-wrapper
+  .has-primary-background-color
+  .has-muted-foreground-color {
+  color: color-mix(
+    in oklab,
+    var(--wp--preset--color--primary-foreground) 88%,
+    var(--wp--preset--color--primary)
+  ) !important;
+}
+.editor-styles-wrapper
+  .wp-block-button:is(.is-style-outline, .is-style-ghost)
+  .wp-block-button__link:not(.has-text-color, :hover) {
+  color: var(--wp--preset--color--primary-text);
+}
