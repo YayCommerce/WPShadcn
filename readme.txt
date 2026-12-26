@@ -26,7 +26,7 @@ WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI componen
 * Site Color: one color restyles the whole site, tried on the page itself before you save
 * Customizable color palette
 * Full-width and centered layout options
-* 6 headers and 4 footers with your own menu, for phones and dark mode too
+* 6 headers and 3 footers with your own menu, for phones and dark mode too
 * With WooCommerce: 4 product page and 4 shop page layouts, 6 checkout and 6 cart drawer layouts
 * Custom block patterns for quick content creation
 
