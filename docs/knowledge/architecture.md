@@ -99,3 +99,12 @@ The section blocks, extra patterns and Shadcn AI ship in a separate plugin (repo
 ## Storage
 
 The theme stores no options, meta or tables of its own. Its only state is the dark-mode cookie and localStorage key above.
+
+## Yay plugins
+`inc/Integrations/YayPlugins.php` loads `assets/css/yay-plugins.css` when YayReviews, YayBoost, YaySwatches, YayExtra, YayPricing, YayCurrency or YayLoyalty is active (it checks the version constant each one defines), so they follow the site color, corners and dark mode.
+
+- **The shop owner's own colors win.** Plugins print their settings as inline styles, so a rule matches only the plugin's default value (`[style*="#E53935" i]`). When a plugin changes a default color, its rule here stops matching: update it.
+- Plugins without a color setting get their CSS variables set on `body …`, one step stronger than their own rule.
+- `patterns/header-8.php` holds YayCurrency's switcher and is unregistered when the shortcode is missing.
+- Checked with the wordpress.org versions of 2026-12-27 (YayLoyalty: development 1.1.1), axe color contrast in light and dark: 66 findings before, 0 after, on the product, reviews, Q&A, shop, cart, checkout and rewards pages.
+- YayCheckout draws its checkout without the theme, so it isn't covered.

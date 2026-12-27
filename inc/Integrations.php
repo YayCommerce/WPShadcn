@@ -9,6 +9,7 @@ class Integrations {
 
 	protected function __construct() {
 		require_once __DIR__ . '/Integrations/WooCommerce.php';
+		require_once __DIR__ . '/Integrations/YayPlugins.php';
 	}
 }
 
