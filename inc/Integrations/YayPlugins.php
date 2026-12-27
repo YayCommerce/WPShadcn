@@ -29,6 +29,7 @@ class YayPlugins {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ), 100 );
 		// After core has registered the theme's patterns.
 		add_action( 'init', array( $this, 'remove_unusable_patterns' ), 20 );
+		add_filter( 'render_block_core/shortcode', array( $this, 'hide_dead_switcher' ) );
 	}
 
 	public function enqueue_styles() {
@@ -51,6 +52,13 @@ class YayPlugins {
 		if ( ! shortcode_exists( 'yaycurrency-switcher' ) && \WP_Block_Patterns_Registry::get_instance()->is_registered( 'shadcn/header-8' ) ) {
 			unregister_block_pattern( 'shadcn/header-8' );
 		}
+	}
+
+	/**
+	 * With YayCurrency turned off later, visitors would read the shortcode in the header.
+	 */
+	public function hide_dead_switcher( $html ) {
+		return false !== strpos( $html, '[yaycurrency-switcher' ) && ! shortcode_exists( 'yaycurrency-switcher' ) ? '' : $html;
 	}
 
 	private static function has_yay_plugin() {
