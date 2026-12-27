@@ -6,6 +6,8 @@
  * Colors the shop owner picks in a plugin's settings must win. Where a plugin
  * prints its settings as inline styles, a rule here matches only the plugin's
  * own default (`[style*="#E53935" i]`), so any other color is left alone.
+ * A text color and the background under it change together or not at all:
+ * white text for dark mode would vanish on a pale background the owner chose.
  * Where a plugin has CSS variables and no setting, the variables are set.
  *
  * `body` in front of a selector is there to win over the plugin's own rule of
@@ -28,16 +30,19 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
-[style*="--yay-swatches-button:#ffffff" i] {
+[style*="--yay-swatches-button:#ffffff" i][style*="--yay-swatches-button-text:#181818" i] {
   --yay-swatches-button: transparent !important;
+  --yay-swatches-button-text: var(--foreground) !important;
 }
 
-[style*="--yay-swatches-button-hover:#ffffff" i] {
+[style*="--yay-swatches-button-hover:#ffffff" i][style*="--yay-swatches-button-text-hover:#181818" i] {
   --yay-swatches-button-hover: var(--accent) !important;
+  --yay-swatches-button-text-hover: var(--accent-foreground) !important;
 }
 
-[style*="--yay-swatches-button-active:#181818" i] {
+[style*="--yay-swatches-button-active:#181818" i][style*="--yay-swatches-button-text-active:#ffffff" i] {
   --yay-swatches-button-active: var(--primary) !important;
+  --yay-swatches-button-text-active: var(--primary-foreground) !important;
 }
 
 [style*="--yay-swatches-button-border:#d4d4d4" i] {
@@ -50,18 +55,6 @@
 
 [style*="--yay-swatches-button-border-hover:#181818" i] {
   --yay-swatches-button-border-hover: var(--input) !important;
-}
-
-[style*="--yay-swatches-button-text:#181818" i] {
-  --yay-swatches-button-text: var(--foreground) !important;
-}
-
-[style*="--yay-swatches-button-text-hover:#181818" i] {
-  --yay-swatches-button-text-hover: var(--accent-foreground) !important;
-}
-
-[style*="--yay-swatches-button-text-active:#ffffff" i] {
-  --yay-swatches-button-text-active: var(--primary-foreground) !important;
 }
 
 [style*="--yay-swatches-button-border-radius:4px" i] {
@@ -89,7 +82,7 @@ body .yaydp-sale-tag {
   line-height: 1.5;
 }
 
-.yaydp-sale-tag[style*="background-color:#5856D6" i] {
+.yaydp-sale-tag[style*="background-color:#5856D6" i][style*=";color:#ffffff" i] {
   background-color: var(--primary) !important;
   border-color: var(--primary) !important;
   color: var(--primary-foreground) !important;
@@ -103,9 +96,13 @@ body .yaydp-sale-tag {
   display: none;
 }
 
-body .yaydp-pricing-table,
-body .yaydp-pricing-table :is(th, td) {
+.yaydp-pricing-table[style*="#e6e6e6" i],
+.yaydp-pricing-table :is(th, td)[style*="#e6e6e6" i] {
   border-color: var(--border) !important;
+}
+
+.yaydp-pricing-table-wrapper[style*="--yaydp-pt-border: #e6e6e6" i] {
+  --yaydp-pt-border: var(--border) !important;
 }
 
 body .yaydp-pricing-table th {
@@ -114,12 +111,8 @@ body .yaydp-pricing-table th {
 }
 
 body .yaydp-pricing-table :is(th, td) {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.75rem !important;
   font-size: 0.875rem;
-}
-
-body .yaydp-pricing-table-wrapper {
-  --yaydp-pt-border: var(--border);
 }
 
 body :is(.yaydp-pricing-dropdown__toggle, .yaydp-pricing-dropdown__toggle:hover, .yaydp-pricing-dropdown__toggle:focus) {
@@ -197,12 +190,11 @@ body .yayboost-sale-countdown {
   border-radius: var(--radius);
 }
 
-[style*="--yb-cd-accent: #E53935" i],
-[style*="--yb-cd-accent:#E53935" i] {
+:is([style*="--yb-cd-accent: #E53935" i], [style*="--yb-cd-accent:#E53935" i]):not([style*="--yb-cd-bg"]) {
   --yb-cd-accent: var(--foreground) !important;
 }
 
-body .yayboost-sale-countdown:is([data-design="inline"], [data-design="pill"], [data-design="digital"], [data-design="boxed"]) {
+body .yayboost-sale-countdown:is([data-design="inline"], [data-design="pill"], [data-design="digital"], [data-design="boxed"]):not([style*="--yb-cd-bg"]) {
   color: var(--yb-cd-text, var(--muted-foreground));
 }
 
@@ -262,20 +254,17 @@ body .yayboost-recently-viewed-carousel__nav {
   --yb-ss-track: var(--muted) !important;
 }
 
-.yayboost-lvc[style*="color: #000000" i] {
+.yayboost-lvc[style*="color: #000000" i]:not([style*="background-color"]) {
   color: var(--muted-foreground) !important;
 }
 
-.yayboost-lvc[style*="background-color: #efefef" i] {
+.yayboost-lvc[style*="background-color: #efefef" i][style*="color: #000000" i] {
   background-color: var(--muted) !important;
   color: var(--foreground) !important;
 }
 
-.yayboost-pac[style*="#047857" i] {
+.yayboost-pac[style*="#047857" i][style*="#f8fafc" i] {
   --yayboost-pac-text: var(--foreground) !important;
-}
-
-.yayboost-pac[style*="#f8fafc" i] {
   --yayboost-pac-bg: var(--muted) !important;
 }
 
@@ -310,6 +299,43 @@ body .yayboost-recs .yayboost-recs__nav {
 
 body .yayboost-recs__excerpt {
   color: var(--muted-foreground);
+}
+
+/* The share box after an order. */
+body .yayboost-social-share {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.yayboost-social-share[style*="--ybss-title:#7f54b3" i] {
+  --ybss-title: var(--card-foreground) !important;
+}
+
+.yayboost-social-share[style*="--ybss-accent:#7f54b3" i] {
+  --ybss-accent: var(--foreground) !important;
+}
+
+body .yayboost-social-share__tabs {
+  border-bottom-color: var(--border);
+}
+
+body .yayboost-social-share .yayboost-social-share__tab:not(.is-active, :hover, :focus) {
+  color: var(--muted-foreground);
+}
+
+body :is(.yayboost-social-share__heading, .yayboost-social-share__message) {
+  border-color: var(--input);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body .yayboost-social-share[style*="--ybss-accent:#7f54b3" i] .yayboost-social-share__button,
+body .yayboost-social-share[style*="--ybss-accent:#7f54b3" i] .yayboost-social-share__button:is(:hover, :focus) {
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 /* ==========================================================================
@@ -358,6 +384,34 @@ body .yay-currency-custom-selected-option {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+/* A header on a phone: the currency's letters are enough, and a long site name
+   gives way to the icons beside it. */
+@media (max-width: 480px) {
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) {
+    gap: 0.5rem;
+  }
+
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) > :first-child {
+    min-width: 0;
+  }
+
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) .wp-block-site-title {
+    min-width: 0;
+    font-size: 1rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  .wp-block-group > .yay-currency-single-page-switcher .yay-currency-custom-selected-option .yay-currency-flag {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) .wp-block-site-title {
+    font-size: 0.875rem !important;
+  }
 }
 
 /* The centered product layout. */
@@ -487,6 +541,12 @@ body .yayloyalty-account {
   --yayloyalty-account-icon: var(--muted-foreground);
 }
 
+/* The site color can be too pale for text. */
+body .yayloyalty-product-earn {
+  --yayloyalty-product-earn-link: var(--wp--preset--color--primary-text, var(--foreground));
+  --yayloyalty-product-earn-link-hover: var(--wp--preset--color--primary-text, var(--foreground));
+}
+
 body .yayloyalty-redeem {
   --yayloyalty-redeem-accent: var(--primary);
   --yayloyalty-redeem-accent-soft: var(--accent);
@@ -494,6 +554,10 @@ body .yayloyalty-redeem {
   --yayloyalty-redeem-button: var(--primary);
   --yayloyalty-redeem-button-hover: color-mix(in oklab, var(--primary) 90%, transparent);
   --yayloyalty-redeem-badge: var(--primary);
+}
+
+body .yayloyalty-redeem .yayloyalty-redeem__badge {
+  color: var(--primary-foreground);
 }
 
 .dark :is(.yayloyalty-account, .yayloyalty-thankyou-points, .yayloyalty-redeem, .yayloyalty-product-earn) {
@@ -649,8 +713,8 @@ body .yayrev-btn:hover {
   color: var(--accent-foreground);
 }
 
-body :is(.yayrev-btn-primary, .yayrev-reviews-login-required .yayrev-btn),
-body :is(.yayrev-btn-primary, .yayrev-reviews-login-required .yayrev-btn):hover {
+body :is(.yayrev-btn-primary, .yayrev-widget__clear-filters, .yayrev-reviews-login-required .yayrev-btn),
+body :is(.yayrev-btn-primary, .yayrev-widget__clear-filters, .yayrev-reviews-login-required .yayrev-btn):hover {
   border-color: var(--primary);
   background: var(--primary);
   color: var(--primary-foreground);
@@ -699,6 +763,10 @@ body .yayrev-widget__page-btn--active {
 /* Fields. */
 body .yayrev-filter-bar .yayrev-filter-select {
   background-color: var(--background);
+}
+
+body input.yayrev-widget__search-input[type] {
+  padding-left: 2.25rem !important;
 }
 
 body select.yayrev-widget__select {

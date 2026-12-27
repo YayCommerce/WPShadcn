@@ -30,6 +30,15 @@ class YayPlugins {
 		// After core has registered the theme's patterns.
 		add_action( 'init', array( $this, 'remove_unusable_patterns' ), 20 );
 		add_filter( 'render_block_core/shortcode', array( $this, 'hide_dead_switcher' ) );
+		add_filter( 'yaydp_can_current_user_see_discount_rule', array( $this, 'no_tag_in_suggestions' ) );
+	}
+
+	/**
+	 * YayPricing prints a product's sale tag once per page. The mini-cart comes
+	 * first, so its product strip would take the tags away from the shop's cards.
+	 */
+	public function no_tag_in_suggestions( $can_see ) {
+		return $can_see && ! ( WooCommerce::in_suggestions() && doing_filter( 'render_block_woocommerce/product-image' ) );
 	}
 
 	public function enqueue_styles() {
