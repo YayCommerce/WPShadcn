@@ -501,6 +501,7 @@ select,
 .woocommerce-page form .form-row input.input-text,
 .woocommerce-page form .form-row select,
 .woocommerce-page form .form-row textarea.input-text {
+  box-sizing: border-box;
   background-color: transparent;
   color: var(--foreground) !important;
   border-width: 1px !important;
@@ -711,6 +712,8 @@ input[type="radio"]:checked::before,
   .wc-block-components-checkbox__input[type="radio"]:checked::before,
 .wc-block-components-radio-control
   .wc-block-components-radio-control__input:checked::before {
+  content: "";
+  margin: auto;
   width: calc(var(--spacing) * 2);
   height: calc(var(--spacing) * 2);
   min-width: calc(var(--spacing) * 2);
@@ -736,6 +739,11 @@ input[type="radio"]:focus,
 .wc-block-components-radio-control
   .wc-block-components-radio-control__input:focus {
   outline: none;
+}
+
+:is(input, textarea)::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
 }
 
 /* ==========================================================================

@@ -130,7 +130,9 @@ Summary stacked on top of a narrow, centred form.
 
 .wp-block-woocommerce-checkout.is-checkout-single-column.is-checkout-single-column
   .wc-block-components-sidebar-layout {
-  max-width: 42rem;
+  /* WooCommerce takes anything up to 700px for a phone, and moves the summary
+     into its own place there, without what other plugins added to it. */
+  max-width: 44.5rem;
   margin-inline: auto;
   gap: calc(var(--spacing, 0.25rem) * 6);
 }

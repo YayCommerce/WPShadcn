@@ -314,8 +314,9 @@ Compact - small thumbnail, one dense row per item
 }
 
 /* The short description is the first thing to go when space is tight - the
-   title, price and quantity all carry more weight in a dense list. */
-.is-mini-cart-compact .wc-block-components-product-metadata {
+   title, price and quantity all carry more weight in a dense list. The chosen
+   size, color and options stay: they tell two lines of one product apart. */
+.is-mini-cart-compact .wc-block-components-product-metadata__description {
   display: none;
 }
 
