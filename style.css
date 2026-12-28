@@ -23,7 +23,7 @@ Tags: full-site-editing, custom-colors, custom-logo, editor-style, featured-imag
   --spacing: 0.25rem;
   --wp--preset--color--border: #e5e5e5;
   --wp--preset--color--input: #e5e5e5;
-  --wp--preset--color--ring: #a1a1a1;
+  --wp--preset--color--ring: #8a8a8a;
   --wp--preset--color--sidebar: #fafafa;
   --wp--preset--color--sidebar-foreground: #0a0a0a;
   --wp--preset--color--sidebar-primary: #171717;
@@ -31,7 +31,7 @@ Tags: full-site-editing, custom-colors, custom-logo, editor-style, featured-imag
   --wp--preset--color--sidebar-accent: #f5f5f5;
   --wp--preset--color--sidebar-accent-foreground: #171717;
   --wp--preset--color--sidebar-border: #e5e5e5;
-  --wp--preset--color--sidebar-ring: #a1a1a1;
+  --wp--preset--color--sidebar-ring: #8a8a8a;
 
   --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   --default-transition-duration: 0.15s;
@@ -94,7 +94,7 @@ Tags: full-site-editing, custom-colors, custom-logo, editor-style, featured-imag
   --wp--preset--color--secondary: #262626;
   --wp--preset--color--secondary-foreground: #fafafa;
   --wp--preset--color--muted: #262626;
-  --wp--preset--color--muted-foreground: #a1a1a1;
+  --wp--preset--color--muted-foreground: #adadad;
   --wp--preset--color--accent: #404040;
   --wp--preset--color--accent-foreground: #fafafa;
   --wp--preset--color--destructive: #ff6467;
@@ -211,9 +211,19 @@ fieldset {
   background-color: var(--accent);
 }
 
+.dark-mode-toggle:focus-visible {
+  outline: 2px solid var(--wp--preset--color--ring);
+  outline-offset: 2px;
+}
+
 .dark-mode-toggle svg {
   width: 1.25rem;
   height: 1.25rem;
+}
+
+/* Striped tables: core's stripe is a fixed light gray, which hides the text in dark mode. */
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+  background-color: var(--wp--preset--color--muted);
 }
 
 /* ==========================================================================

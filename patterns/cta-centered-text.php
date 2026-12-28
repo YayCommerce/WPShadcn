@@ -18,8 +18,8 @@
 		<div class="wp-block-group mx-auto md:gap-10">
 			<!-- wp:group {"className":"section-title-gap-lg mx-auto has-text-align-center","layout":{"type":"constrained","contentSize":"576px"}} -->
 			<div class="wp-block-group section-title-gap-lg mx-auto has-text-align-center">
-				<!-- wp:paragraph {"metadata":{"name":"Subtitle"},"className":"tagline has-muted-foreground-color has-text-color has-sm-font-size","textColor":"muted-foreground","fontSize":"sm"} -->
-				<p class="tagline has-muted-foreground-color has-text-color has-sm-font-size">CTA Section</p>
+				<!-- wp:paragraph {"metadata":{"name":"Subtitle"},"className":"tagline has-primary-foreground-color has-text-color has-sm-font-size","textColor":"primary-foreground","fontSize":"sm"} -->
+				<p class="tagline has-primary-foreground-color has-text-color has-sm-font-size">CTA Section</p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:heading {"className":"heading-lg","textColor":"primary-foreground"} -->
@@ -27,8 +27,8 @@
 					headline that creates urgency</h2>
 				<!-- /wp:heading -->
 
-				<!-- wp:paragraph {"className":"has-muted-foreground-color has-text-color","textColor":"muted-foreground"} -->
-				<p class="has-muted-foreground-color has-text-color has-muted-foreground-color has-text-color">Add one
+				<!-- wp:paragraph {"className":"has-primary-foreground-color has-text-color","textColor":"primary-foreground"} -->
+				<p class="has-primary-foreground-color has-text-color has-primary-foreground-color has-text-color">Add one
 					or two compelling sentences that reinforce your main value proposition and overcome final
 					objections. End with a clear reason to act now. Align this copy with your CTA button text.</p>
 				<!-- /wp:paragraph -->
