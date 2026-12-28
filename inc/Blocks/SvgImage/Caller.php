@@ -72,6 +72,7 @@ class Caller {
 	public function enqueue_block_styles() {
 		$css = '
 			.shadcn-svg-image { display: inline-flex; justify-content: center; align-items: center; }
+			.shadcn-svg-image, .shadcn-svg-image > svg { box-sizing: border-box; max-width: 100%; }
 		';
 
 		// Editor-only preview styles.

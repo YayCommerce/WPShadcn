@@ -36,7 +36,7 @@ This repo uses the **yay** harness. Work through its skills so every developer a
 
 <!-- yay:project:start ref=dc89996 updated=2026-12-21 -->
 ## What this is
-Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark mode, 40 patterns with `AI Hint:` headers, WooCommerce templates, and editor extras (button size, hover colours, SVG image, Mini-Cart and Checkout layout picker). It has one edition (free), listed on wordpress.org as `shadcn`. Its blocks, section patterns and Shadcn AI ship in the companion plugin **YayCommerce Blocks for Shadcn UI**, which the theme offers to install in one click. The theme works without it.
+Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark mode, 56 patterns with `AI Hint:` headers, WooCommerce templates, and editor extras (button size, hover colours, SVG image, Mini-Cart and Checkout layout picker). It has one edition (free), listed on wordpress.org as `shadcn`. Its blocks, section patterns and Shadcn AI ship in the companion plugin **YayCommerce Blocks for Shadcn UI**, which the theme offers to install in one click. The theme works without it.
 
 ## Layout
 | Path | What |
@@ -45,9 +45,10 @@ Shadcn is a free WordPress block (FSE) theme in the Shadcn UI style: light/dark 
 | `functions.php` | Boot: `vendor/autoload.php`, then `inc/Core.php`, `inc/DarkMode.php`, `inc/Integrations.php` |
 | `inc/` | PSR-4 `Shadcn\`. Feature classes are singletons that start themselves when their file is required |
 | `inc/BlockSettings/` | Editor extensions: `ButtonSize/`, `HoverSettings/`, `LayoutPicker/` (PHP `Caller.php` + plain `wp.*` `script.js`) |
+| `inc/Integrations/` | WooCommerce styles, and the Yay plugins in the theme's look |
 | `inc/SiteColor/`, `inc/AdminBar.php` | One color for the whole palette (Site Editor panel, panel on the page) and the "Edit with Shadcn" toolbar menu |
 | `inc/BlocksPlugin/` | Install/activate prompt and editor one-click setup for the companion plugin |
-| `patterns/` | 40 patterns (`shadcn/<file>`). `checkout-*` and `mini-cart-*` are layout-picker-only |
+| `patterns/` | 56 patterns (`shadcn/<file>`). `checkout-*` and `mini-cart-*` are layout-picker-only |
 | `templates/`, `parts/` | 18 block templates (incl. WooCommerce) and 4 template parts |
 | `theme.json`, `styles/blocks/` | Global styles (v3) and 8 block style variations |
 | `assets/` | Dark-mode JS, editor CSS, WooCommerce and layout CSS |

@@ -1,0 +1,821 @@
+/**
+ * The Yay plugins in the theme's look: site color, corners, light and dark.
+ *
+ * Loaded only when one of them is active (inc/Integrations/YayPlugins.php).
+ *
+ * Colors the shop owner picks in a plugin's settings must win. Where a plugin
+ * prints its settings as inline styles, a rule here matches only the plugin's
+ * own default (`[style*="#E53935" i]`), so any other color is left alone.
+ * A text color and the background under it change together or not at all:
+ * white text for dark mode would vanish on a pale background the owner chose.
+ * Where a plugin has CSS variables and no setting, the variables are set.
+ *
+ * `body` in front of a selector is there to win over the plugin's own rule of
+ * the same strength, whichever stylesheet loads last.
+ */
+
+/* ==========================================================================
+   YaySwatches
+   ========================================================================== */
+
+[style*="--yay-swatches-swatch-border-active:#181818" i] {
+  --yay-swatches-swatch-border-active: var(--foreground) !important;
+}
+
+[style*="--yay-swatches-swatch-border:#F5F5F5" i] {
+  --yay-swatches-swatch-border: var(--border) !important;
+}
+
+.yay-swatches-color {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+[style*="--yay-swatches-button:#ffffff" i][style*="--yay-swatches-button-text:#181818" i] {
+  --yay-swatches-button: transparent !important;
+  --yay-swatches-button-text: var(--foreground) !important;
+}
+
+[style*="--yay-swatches-button-hover:#ffffff" i][style*="--yay-swatches-button-text-hover:#181818" i] {
+  --yay-swatches-button-hover: var(--accent) !important;
+  --yay-swatches-button-text-hover: var(--accent-foreground) !important;
+}
+
+[style*="--yay-swatches-button-active:#181818" i][style*="--yay-swatches-button-text-active:#ffffff" i] {
+  --yay-swatches-button-active: var(--primary) !important;
+  --yay-swatches-button-text-active: var(--primary-foreground) !important;
+}
+
+[style*="--yay-swatches-button-border:#d4d4d4" i] {
+  --yay-swatches-button-border: var(--input) !important;
+}
+
+[style*="--yay-swatches-button-border-active:#181818" i] {
+  --yay-swatches-button-border-active: var(--primary) !important;
+}
+
+[style*="--yay-swatches-button-border-hover:#181818" i] {
+  --yay-swatches-button-border-hover: var(--input) !important;
+}
+
+[style*="--yay-swatches-button-border-radius:4px" i] {
+  --yay-swatches-button-border-radius: calc(var(--radius) - 2px) !important;
+}
+
+/* WooCommerce draws the arrow of a variation's select in black. */
+.dark .woocommerce div.product form.cart .variations select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a1a1a1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* ==========================================================================
+   YayPricing
+   ========================================================================== */
+
+body {
+  --yaydp-primary-color: var(--primary);
+}
+
+body .yaydp-sale-tag {
+  border-radius: 999px;
+  min-height: 0;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.yaydp-sale-tag[style*="background-color:#5856D6" i][style*=";color:#ffffff" i] {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* YayPricing's tag says the same thing as WooCommerce's, with the amount. */
+.wc-block-product:has(.yaydp-sale-tag) .wc-block-components-product-sale-badge,
+.wp-block-post:has(.yaydp-sale-tag) .wc-block-components-product-sale-badge,
+.woocommerce-product-gallery:has(.yaydp-sale-tag) .onsale,
+.product:has(.woocommerce-product-gallery .yaydp-sale-tag) > .onsale {
+  display: none;
+}
+
+.yaydp-pricing-table[style*="#e6e6e6" i],
+.yaydp-pricing-table :is(th, td)[style*="#e6e6e6" i] {
+  border-color: var(--border) !important;
+}
+
+.yaydp-pricing-table-wrapper[style*="--yaydp-pt-border: #e6e6e6" i] {
+  --yaydp-pt-border: var(--border) !important;
+}
+
+body .yaydp-pricing-table th {
+  background: var(--muted) !important;
+  color: var(--foreground);
+}
+
+body .yaydp-pricing-table :is(th, td) {
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem;
+}
+
+body :is(.yaydp-pricing-dropdown__toggle, .yaydp-pricing-dropdown__toggle:hover, .yaydp-pricing-dropdown__toggle:focus) {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body :is(.yaydp-pricing-dropdown__list, .yaydp-pricing-tooltip__popover) {
+  background: var(--popover);
+  color: var(--popover-foreground);
+}
+
+body .yaydp-pricing-dropdown__list .yaydp-pricing-tier:is(:hover, :focus),
+body .yaydp-pricing-tooltip__popover .yaydp-pricing-table tr.selected-range {
+  background: var(--accent);
+}
+
+body :is(.yaydp-pricing-tooltip__icon, .yaydp-tooltip-icon) {
+  color: var(--muted-foreground);
+}
+
+body .yaydp-notice {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  font-family: inherit;
+}
+
+body :is(.yaydp-free-item-badge, .yaydp-free-item-change) {
+  border-radius: 999px;
+  color: var(--primary-foreground);
+}
+
+body :is(.yaydp-gift-item, .yaydp-gift-badge-small, .yaydp-offer-panel) {
+  --yaydp-bg: var(--card);
+  --yaydp-fg: var(--card-foreground);
+  --yaydp-muted: var(--muted);
+  --yaydp-muted-fg: var(--muted-foreground);
+  --yaydp-border: var(--border);
+  --yaydp-primary: var(--primary);
+  --yaydp-primary-fg: var(--primary-foreground);
+  --yaydp-ring: var(--ring);
+  --yaydp-destructive: var(--destructive);
+  --yaydp-radius: calc(var(--radius) - 2px);
+}
+
+body .yaydp-offer-panel {
+  --yaydp-offer-border: var(--border);
+  --yaydp-offer-divider: var(--border);
+  --yaydp-offer-fg: var(--card-foreground);
+  --yaydp-offer-muted: var(--muted-foreground);
+  --yaydp-offer-faint: var(--muted-foreground);
+  --yaydp-offer-icon: var(--card-foreground);
+  --yaydp-offer-free: var(--foreground);
+  --yaydp-offer-subtotal-bg: var(--muted);
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+body :is(.yaydp-offer-gift-thumb, .yaydp-gift-icon) {
+  background: var(--muted);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+/* ==========================================================================
+   YayBoost
+   ========================================================================== */
+
+/* The plugin prints the owner's colors inline, over these. */
+body .yayboost-sale-countdown {
+  --yb-cd-accent: var(--foreground);
+  --yb-cd-border: var(--border);
+  border-radius: var(--radius);
+}
+
+:is([style*="--yb-cd-accent: #E53935" i], [style*="--yb-cd-accent:#E53935" i]):not([style*="--yb-cd-bg"]) {
+  --yb-cd-accent: var(--foreground) !important;
+}
+
+body .yayboost-sale-countdown:is([data-design="inline"], [data-design="pill"], [data-design="digital"], [data-design="boxed"]):not([style*="--yb-cd-bg"]) {
+  color: var(--yb-cd-text, var(--muted-foreground));
+}
+
+body .yayboost-sale-countdown[data-design="pill"] .yayboost-sale-countdown__timer,
+body .yayboost-sale-countdown[data-design="boxed"] .yayboost-sale-countdown__value {
+  background: var(--yb-cd-bg, var(--muted));
+}
+
+/* Free shipping bar, unless the owner picked another color than the plugin's green. */
+.yayboost-shipping-bar:is([style*="#4C9569" i], :has([style*="#4C9569" i])) {
+  --yb-fsb-primary: var(--foreground) !important;
+  --yb-fsb-tint: var(--muted) !important;
+  --yb-fsb-icon-glyph: var(--background);
+  color: var(--foreground) !important;
+}
+
+.yayboost-shipping-bar:is([style*="#4C9569" i], :has([style*="#4C9569" i])):is([style*="background-color"], .yayboost-shipping-bar--outline) {
+  border: 1px solid var(--border);
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+
+.yayboost-shipping-bar [style*="color: #4C9569" i] {
+  color: var(--foreground) !important;
+}
+
+.yayboost-shipping-bar__progress:has([style*="background-color: #4C9569" i]) {
+  background-color: var(--muted) !important;
+}
+
+.yayboost-shipping-bar__progress-fill[style*="background-color: #4C9569" i] {
+  background-color: var(--primary) !important;
+}
+
+body .yayboost-shipping-bar--ring .yayboost-shipping-bar__ring-value {
+  background: var(--background);
+}
+
+body .yayboost-recently-viewed__item {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+body .yayboost-recently-viewed-carousel__nav {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+[style*="--yb-ss-fill: #E53935" i] {
+  --yb-ss-fill: var(--destructive) !important;
+}
+
+[style*="--yb-ss-track: #EEEEEE" i] {
+  --yb-ss-track: var(--muted) !important;
+}
+
+.yayboost-lvc[style*="color: #000000" i]:not([style*="background-color"]) {
+  color: var(--muted-foreground) !important;
+}
+
+.yayboost-lvc[style*="background-color: #efefef" i][style*="color: #000000" i] {
+  background-color: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+.yayboost-pac[style*="#047857" i][style*="#f8fafc" i] {
+  --yayboost-pac-text: var(--foreground) !important;
+  --yayboost-pac-bg: var(--muted) !important;
+}
+
+.yayboost-pac[style*="#e5e7eb" i] {
+  --yayboost-pac-border: var(--border) !important;
+}
+
+body {
+  --fbt-black: var(--foreground);
+  --fbt-gray-900: var(--foreground);
+  --fbt-gray-600: var(--muted-foreground);
+  --fbt-gray-400: var(--muted-foreground);
+  --fbt-gray-200: var(--border);
+  --fbt-gray-100: var(--muted);
+  --fbt-white: var(--background);
+  --fbt-radius: calc(var(--radius) - 2px);
+  --fbt-card-radius: var(--radius);
+  --fbt-card-border: var(--border);
+  --fbt-card-border-on: var(--foreground);
+}
+
+body .yayboost-recs__badge {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+body .yayboost-recs .yayboost-recs__nav {
+  border-color: var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body .yayboost-recs__excerpt {
+  color: var(--muted-foreground);
+}
+
+/* The share box after an order. */
+body .yayboost-social-share {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.yayboost-social-share[style*="--ybss-title:#7f54b3" i] {
+  --ybss-title: var(--card-foreground) !important;
+}
+
+.yayboost-social-share[style*="--ybss-accent:#7f54b3" i] {
+  --ybss-accent: var(--foreground) !important;
+}
+
+body .yayboost-social-share__tabs {
+  border-bottom-color: var(--border);
+}
+
+body .yayboost-social-share .yayboost-social-share__tab:not(.is-active, :hover, :focus) {
+  color: var(--muted-foreground);
+}
+
+body :is(.yayboost-social-share__heading, .yayboost-social-share__message) {
+  border-color: var(--input);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body .yayboost-social-share[style*="--ybss-accent:#7f54b3" i] .yayboost-social-share__button,
+body .yayboost-social-share[style*="--ybss-accent:#7f54b3" i] .yayboost-social-share__button:is(:hover, :focus) {
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ==========================================================================
+   YayCurrency
+   ========================================================================== */
+
+body .yay-currency-custom-select__trigger,
+body .yay-currency-custom-select__trigger:hover,
+body .yay-currency-custom-select.open .yay-currency-custom-select__trigger {
+  border-color: var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body .yay-currency-custom-select__trigger:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body .yay-currency-custom-options {
+  border-color: var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--popover);
+}
+
+body .yay-currency-custom-option-row,
+body .yay-currency-custom-option-row.selected,
+body .yay-currency-custom-option-row:not(.selected):hover {
+  background-color: transparent;
+  color: var(--popover-foreground);
+}
+
+body .yay-currency-custom-option-row.selected,
+body .yay-currency-custom-option-row:not(.selected):hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* A shortcode in a template gets line breaks, which push the text down. */
+.yay-currency-custom-selected-option br {
+  display: none;
+}
+
+body .yay-currency-custom-selected-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A header on a phone: the currency's letters are enough, and a long site name
+   gives way to the icons beside it. */
+@media (max-width: 480px) {
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) {
+    gap: 0.5rem;
+  }
+
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) > :first-child {
+    min-width: 0;
+  }
+
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) .wp-block-site-title {
+    min-width: 0;
+    font-size: 1rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  .wp-block-group > .yay-currency-single-page-switcher .yay-currency-custom-selected-option .yay-currency-flag {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .wp-block-group:has(> .wp-block-group > .yay-currency-single-page-switcher) .wp-block-site-title {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* The centered product layout. */
+.wp-block-group:has(> .wp-block-post-title.has-text-align-center) .yay-currency-custom-select-wrapper {
+  margin-inline: auto;
+}
+
+body :is(.yay-currency-checkout-notice, .yay-currency-checkout-notice-admin) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+body .yay-currency-converter-container {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+body .yay-currency-converter-wrapper {
+  border-color: var(--border);
+  background-color: transparent;
+}
+
+body input.yay-currency-converter-amount {
+  box-sizing: border-box;
+  max-width: 100%;
+  background-color: var(--background);
+}
+
+body .yay-currency-converter-result-value {
+  color: var(--foreground);
+}
+
+/* ==========================================================================
+   YayExtra
+   ========================================================================== */
+
+body .yayextra-option-field-label.yayextra-option-button-label {
+  border-color: var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+}
+
+body .yayextra-option-field-label.yayextra-option-button-label:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body .yayextra-option-field-label.yayextra-option-button-label.checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+body .yayextra-option-field-swatches-label {
+  outline-color: var(--border);
+}
+
+body .yayextra-option-field-swatches-label.checked {
+  outline-color: var(--foreground);
+}
+
+body :is(.yayextra-steps, .yayextra-steps-overlay__panel, .yayextra-steps-overlay__header, .yayextra-popup__modal, .yayextra-popup__header) {
+  border-color: var(--border);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}
+
+body :is(.yayextra-popup__title, .yayextra-popup__content, .yayextra-popup__close:hover) {
+  color: var(--popover-foreground);
+}
+
+body :is(.yayextra-popup__close, .yayextra-product-list__empty) {
+  color: var(--muted-foreground);
+}
+
+body :is(.yayextra-popup__content a, .yayextra-html__content a, .yayextra-popup__trigger--text, .yayextra-link__trigger--text) {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+body .yayextra-product-list__item {
+  border-color: var(--border);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+body .yayextra-product-list__item:hover {
+  background-color: var(--accent);
+}
+
+body .yayextra-accordion {
+  --yaye-accordion-border: var(--border);
+  --yaye-accordion-bg: var(--card);
+}
+
+/* ==========================================================================
+   YayLoyalty
+   ========================================================================== */
+
+body :is(.yayloyalty-account, .yayloyalty-thankyou-points, .yayloyalty-redeem, .yayloyalty-product-earn) {
+  --yayloyalty-text: var(--card-foreground);
+  --yayloyalty-muted: var(--muted-foreground);
+  --yayloyalty-border: var(--border);
+  --yayloyalty-divider: var(--border);
+  --yayloyalty-surface: var(--card);
+  --yayloyalty-subtle: var(--muted);
+  --yayloyalty-fill: var(--muted);
+  --yayloyalty-accent: var(--primary);
+  --yayloyalty-accent-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --yayloyalty-accent-text: var(--primary-foreground);
+  --yayloyalty-radius: var(--radius);
+}
+
+/* The floating rewards button, unless the owner picked another color. */
+[style*="--primary:#3858e9" i],
+[style*="--primary: #3858e9" i] {
+  --primary: var(--wp--preset--color--primary) !important;
+  --primary-accent: var(--wp--preset--color--primary) !important;
+  --primary-foreground: var(--wp--preset--color--primary-foreground) !important;
+  --ring: var(--wp--preset--color--ring) !important;
+}
+
+body .yayloyalty-account {
+  --yayloyalty-account-icon: var(--muted-foreground);
+}
+
+/* The site color can be too pale for text. */
+body .yayloyalty-product-earn {
+  --yayloyalty-product-earn-link: var(--wp--preset--color--primary-text, var(--foreground));
+  --yayloyalty-product-earn-link-hover: var(--wp--preset--color--primary-text, var(--foreground));
+}
+
+body .yayloyalty-redeem {
+  --yayloyalty-redeem-accent: var(--primary);
+  --yayloyalty-redeem-accent-soft: var(--accent);
+  --yayloyalty-redeem-check-border: var(--input);
+  --yayloyalty-redeem-button: var(--primary);
+  --yayloyalty-redeem-button-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --yayloyalty-redeem-badge: var(--primary);
+}
+
+body .yayloyalty-redeem .yayloyalty-redeem__badge {
+  color: var(--primary-foreground);
+}
+
+.dark :is(.yayloyalty-account, .yayloyalty-thankyou-points, .yayloyalty-redeem, .yayloyalty-product-earn) {
+  --yayloyalty-positive: #4ade80;
+  --yayloyalty-positive-bg: rgb(74 222 128 / 0.12);
+  --yayloyalty-warning: #fbbf24;
+  --yayloyalty-warning-bg: rgb(251 191 36 / 0.12);
+  --yayloyalty-error: var(--destructive);
+  --yayloyalty-error-bg: rgb(255 100 103 / 0.12);
+  --yayloyalty-account-welcome: #4ade80;
+  --yayloyalty-account-positive-bg: rgb(74 222 128 / 0.12);
+}
+
+/* ==========================================================================
+   YayReviews
+   ========================================================================== */
+
+body {
+  --yayrev-filter-bg: var(--card);
+  --yayrev-filter-border: var(--border);
+  --yayrev-filter-text: var(--card-foreground);
+  --yayrev-filter-text-muted: var(--muted-foreground);
+  --yayrev-filter-accent: var(--primary);
+  --yayrev-filter-accent-hover: var(--primary);
+  --yayrev-filter-radius: calc(var(--radius) - 2px);
+  --yayrev-review-accent: var(--primary);
+  --yayrev-review-accent-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --yayrev-text-color: var(--foreground);
+  --yayrev-border-color: var(--border);
+}
+
+body .yayrev-all-reviews-widget {
+  --yayrev-primary: var(--primary);
+  --yayrev-border: var(--border);
+  --yayrev-text: var(--card-foreground);
+  --yayrev-text-muted: var(--muted-foreground);
+  --yayrev-bg: var(--card);
+  --yayrev-bg-hover: var(--muted);
+  --yayrev-radius: var(--radius);
+  font-family: inherit;
+}
+
+body .yayrev-rating-summary {
+  --yayrev-summary-bg: var(--card);
+  --yayrev-summary-text: var(--card-foreground);
+}
+
+body .yayrev-qna-tab {
+  --yayrev-qna-text: var(--foreground);
+  --yayrev-qna-muted: var(--muted-foreground);
+  --yayrev-qna-border: var(--border);
+  --yayrev-qna-accent: var(--primary);
+  --yayrev-qna-accent-soft: var(--muted);
+  --yayrev-reply-bg: var(--muted);
+  --yayrev-reply-border: var(--border);
+  --yayrev-reply-primary: var(--primary);
+}
+
+body .yayrev-store-replies {
+  --yayrev-reply-primary: var(--primary);
+  --yayrev-reply-bg: var(--muted);
+  --yayrev-reply-border: var(--border);
+}
+
+body :is(.yayrev-review-form-widget, .yayrev-popup-overlay, .yayrev-sidebar-overlay, .yayrev-form-layout-wrapper) {
+  --yayrev-primary: var(--primary);
+  --yayrev-primary-hover: var(--primary);
+  --yayrev-text: var(--popover-foreground);
+  --yayrev-text-muted: var(--muted-foreground);
+  --yayrev-border: var(--border);
+  --yayrev-bg: var(--popover);
+  --yayrev-bg-secondary: var(--muted);
+  --yayrev-radius: calc(var(--radius) - 2px);
+  --yayrev-radius-lg: var(--radius);
+  --yayrev-error: var(--destructive);
+  font-family: inherit;
+}
+
+/* Cards and boxes. */
+body .yayrev-reviews #respond,
+body .yayrev-qna-tab .yayrev-qna-ask,
+body .yayrev-vote__buttons,
+body .yayrev-reviews .yayrev-form,
+body .yayrev-reviews-login-required {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+/* Main text. */
+body .yayrev-reviews .commentlist .description,
+body .yayrev-reviews :is(.yayrev-review-title, .yayrev-reply-author, .yayrev-reply-text, .yayrev-upload-browse, .yayrev-form-header h4, .yayrev-form-field label),
+body .yayrev-qna-tab :is(.yayrev-qna-ask__title, .yayrev-qna-empty__title, .yayrev-qna-title) {
+  color: var(--foreground);
+}
+
+/* Quiet text. */
+body .yayrev-reviews :is(.yayrev-reviews-eyebrow, .yayrev-location-badge, .yayrev-review-variation-attributes, .yayrev-variation-details-attributes, .yayrev-reply-date, .yayrev-rating-bar__number, .yayrev-rating-bar__count, .yayrev-rating-summary__recommend-text, .yayrev-upload-icon, .yayrev-upload-text, .yayrev-upload-help, .yayrev-copy-link),
+body .yayrev-reviews :is(.yayrev-char-count, .yayrev-content-char-count):not(.near-limit, .at-limit, .too-short),
+body .yayrev-reviews #commentform > :is(.comment-notes, .yayrev-form-footnote),
+body #review_form .optional,
+body .yayrev-reviews-login-required p {
+  color: var(--muted-foreground);
+}
+
+body .yayrev-reviews .yayrev-rating-summary--classic :is(.yayrev-rating-summary__recommend-pct, .yayrev-rating-summary__recommend-text) {
+  color: var(--foreground);
+}
+
+body .yayrev-rating-summary__recommend {
+  border-top-color: var(--border);
+}
+
+body :is(.yayrev-rating-summary__filter-text, .yayrev-rating-summary__clear-filter) {
+  color: var(--foreground);
+}
+
+body .yayrev-rating-bar__track {
+  background-color: var(--muted);
+}
+
+body .yayrev-rating-bar:is(:hover, :focus-visible):not(.yayrev-rating-bar--empty),
+body .yayrev-rating-bar--active,
+body .yayrev-rating-bar--active:hover {
+  background-color: var(--accent) !important;
+}
+
+/* Lines. */
+body #reviews.yayrev-reviews #comments ol.commentlist li,
+body .yayrev-form-actions,
+body :is(.yayrev-store-reply::before, .yayrev-store-reply::after) {
+  border-color: var(--border);
+}
+
+body #reviews.yayrev-reviews #comments ol.commentlist li img.avatar,
+body .yayrev-reviews .commentlist .yayrev-avatar--initials,
+body :is(.yayrev-media-thumb, .yayrev-preview-item, .yayrev-edited-badge) {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* Buttons. */
+body .yayrev-btn {
+  border-color: var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body .yayrev-btn:hover {
+  border-color: var(--input);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body :is(.yayrev-btn-primary, .yayrev-widget__clear-filters, .yayrev-reviews-login-required .yayrev-btn),
+body :is(.yayrev-btn-primary, .yayrev-widget__clear-filters, .yayrev-reviews-login-required .yayrev-btn):hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+body .yayrev-reviews #commentform #submit,
+body .yayrev-qna-tab .yayrev-qna-submit,
+body .yayrev-qna-tab .yayrev-qna-submit:hover {
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--primary-foreground);
+}
+
+body .yayrev-qna-tab .yayrev-qna-submit:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+body .yayrev-qna-tab :is(.yayrev-qna-again, .yayrev-qna-load-more, .yayrev-qna-jump) {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body .yayrev-qna-tab :is(.yayrev-qna-again, .yayrev-qna-load-more, .yayrev-qna-jump):hover,
+body .yayrev-vote .yayrev-vote__btn:hover:not(:disabled):not(.yayrev-vote__btn--voted) {
+  background: var(--accent);
+}
+
+body .yayrev-vote .yayrev-vote__btn--yes.yayrev-vote__btn--voted,
+body .yayrev-vote .yayrev-vote__btn--no.yayrev-vote__btn--voted {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body .yayrev-reviews .woocommerce-pagination ul.page-numbers > li .page-numbers:not(.dots),
+body .yayrev-widget__page-btn {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+body .yayrev-reviews .woocommerce-pagination ul.page-numbers > li .page-numbers:not(.dots):is(.current, :hover),
+body .yayrev-widget__page-btn:is(:hover, :focus),
+body .yayrev-widget__page-btn--active {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* Fields. */
+body .yayrev-filter-bar .yayrev-filter-select {
+  background-color: var(--background);
+}
+
+body input.yayrev-widget__search-input[type] {
+  padding-left: 2.25rem !important;
+}
+
+body select.yayrev-widget__select {
+  background-color: var(--background);
+  background-size: 0.75rem auto;
+}
+
+body .yayrev-qna-tab :is(.yayrev-qna-input, .yayrev-qna-textarea, .yayrev-qna-search),
+body .yayrev-form :is(.yayrev-input, .yayrev-textarea) {
+  border-color: var(--input);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body .yayrev-qna-tab .yayrev-qna-sort {
+  border-color: var(--input);
+  background-color: var(--background);
+}
+
+body .yayrev-qna-tab :is(.yayrev-qna-input, .yayrev-qna-textarea)::placeholder {
+  color: var(--muted-foreground);
+}
+
+body:not(.theme-brandy) .yayrev-reviews.woocommerce-Reviews form :is(textarea, input[type="text"], input[type="email"]) {
+  border-color: var(--input);
+}
+
+body .yayrev-upload-dropzone,
+body .yayrev-upload-dropzone:hover {
+  border-color: var(--input);
+  border-radius: var(--radius);
+}
+
+body :is(#review_form_wrapper #commentform, .yayrev-review-form__form) .yayrev-form-field--topics .yayrev-checkbox-label {
+  border-color: var(--input);
+  background: var(--background);
+}
+
+body :is(#review_form_wrapper #commentform, .yayrev-review-form__form) .yayrev-form-field--topics .yayrev-checkbox-label:has(.yayrev-checkbox:checked) {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body .yayrev-widget-review__badge--more {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+body .yayrev-qna-more__avatar {
+  border-color: var(--background);
+}

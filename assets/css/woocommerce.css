@@ -260,6 +260,43 @@ WooCommerce Cart Items Block
   display: none;
 }
 
+/* A phone has no room for picture, product and price side by side: the price
+   goes under the product. Mini-cart layouts with rows of their own keep them. */
+@media (max-width: 480px) {
+  :is(
+      .wc-block-cart,
+      .wp-block-woocommerce-mini-cart-contents:not(
+          .is-mini-cart-card-list,
+          .is-mini-cart-compact,
+          .is-mini-cart-grid-2,
+          .is-mini-cart-large-thumb,
+          .is-mini-cart-summary
+        )
+    )
+    table.wc-block-cart-items {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    .wc-block-cart-items__row.wc-block-cart-items__row {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+    }
+
+    .wc-block-cart-items__row .wc-block-cart-item__image {
+      grid-row: 1 / span 2;
+    }
+
+    .wc-block-cart-items__row .wc-block-cart-item__total {
+      grid-column: 2;
+      grid-row: 2;
+      padding-top: 0 !important;
+      text-align: end;
+    }
+  }
+}
+
 .is-large table.wc-block-cart-items .wc-block-cart-items__row {
   display: grid;
   grid-template-columns: 80px 132px;
@@ -622,4 +659,132 @@ WooCommerce Checkout Block Styles
     position: sticky;
     top: calc(var(--wp-admin--admin-bar--height, 0px) + 1.5rem);
   }
+}
+
+/* ==========================================================================
+Classic cart and checkout ([woocommerce_cart], [woocommerce_checkout])
+========================================================================== */
+
+.dark .wc-block-components-notice-banner.wc-block-components-notice-banner {
+  background-color: var(--card);
+  color: var(--card-foreground) !important;
+}
+
+.dark .wc-block-components-notice-banner :is(a, .wc-block-components-notice-banner__content) {
+  color: var(--card-foreground) !important;
+}
+
+/* The country and state fields. The doubled classes win over WooCommerce's
+   stylesheet, which loads later. */
+body .select2-container--default.select2-container--default.select2-container .select2-selection--single {
+  display: flex;
+  align-items: center;
+  height: calc(var(--spacing) * 9);
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background-color: transparent;
+  box-shadow: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 0.05);
+}
+
+body .select2-container--default.select2-container--default.select2-container.select2-container--focus .select2-selection--single,
+body .select2-container--default.select2-container--default.select2-container.select2-container--open .select2-selection--single {
+  border-color: var(--ring);
+}
+
+body .select2-container--default.select2-container--default.select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  flex: 1;
+  padding: 0 1.25rem 0 0 !important;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+body .select2-container--default.select2-container--default.select2-container
+  .select2-selection--single
+  .select2-selection__placeholder {
+  color: var(--muted-foreground);
+}
+
+body .select2-container--default.select2-container--default.select2-container
+  .select2-selection--single
+  .select2-selection__arrow {
+  height: 100%;
+}
+
+.dark
+  .select2-container--default.select2-container--default.select2-container
+  .select2-selection--single
+  .select2-selection__arrow {
+  filter: invert(1);
+}
+
+body .select2-dropdown.select2-dropdown {
+  border-color: var(--border);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.875rem;
+}
+
+body .select2-container--default.select2-container--default.select2-container
+  .select2-results__option[data-selected="true"],
+body .select2-container--default.select2-container--default.select2-container
+  .select2-results__option[aria-selected="true"] {
+  background-color: var(--muted);
+}
+
+body .select2-container--default.select2-container--default.select2-container .select2-results__option--highlighted[data-selected],
+body .select2-container--default.select2-container--default.select2-container
+  .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* The payment box. WooCommerce paints it with the id. */
+.woocommerce-checkout #payment.woocommerce-checkout-payment {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.woocommerce-checkout #payment.woocommerce-checkout-payment ul.payment_methods {
+  border-bottom-color: var(--border);
+}
+
+.woocommerce-checkout #payment.woocommerce-checkout-payment div.payment_box {
+  border-radius: calc(var(--radius) - 2px);
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.woocommerce-checkout #payment.woocommerce-checkout-payment div.payment_box::before {
+  border-bottom-color: var(--muted);
+}
+
+/* The veil while WooCommerce works; its white is an inline style. */
+.dark .blockUI.blockOverlay {
+  background: var(--background) !important;
+}
+
+/* ==========================================================================
+Sale badge of a single product
+========================================================================== */
+
+body .woocommerce span.onsale,
+body.woocommerce span.onsale.onsale {
+  top: 0.75rem;
+  left: 0.75rem;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
 }

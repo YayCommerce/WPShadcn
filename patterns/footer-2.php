@@ -14,7 +14,7 @@
 <div class="wp-block-group is-style-default has-code-background-color has-background" style="padding-top:var(--wp--preset--spacing--8);padding-right:var(--wp--preset--spacing--4);padding-bottom:var(--wp--preset--spacing--8);padding-left:var(--wp--preset--spacing--4)"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|4"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"elements":{"link":{"color":{"text":"var:preset|color|muted-foreground"}}},"spacing":{"blockGap":"0"}},"textColor":"muted-foreground","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group has-muted-foreground-color has-text-color has-link-color"><!-- wp:paragraph {"style":{"typography":{"fontSize":"var:preset|font-size|sm"},"spacing":{"margin":{"right":"6px"}}}} -->
-<p style="margin-right:6px;font-size:var(--wp--preset--font-size--sm)">© 2025</p>
+<p style="margin-right:6px;font-size:var(--wp--preset--font-size--sm)">© <?php echo esc_html( wp_date( 'Y' ) ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:site-title {"level":0,"isLink":false,"style":{"typography":{"fontStyle":"normal","fontWeight":"400"}},"fontSize":"sm"} /-->
