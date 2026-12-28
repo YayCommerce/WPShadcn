@@ -119,8 +119,8 @@ class Caller {
 	}
 
 	/**
-	 * One click from the notice: the plugin, then its window that asks what the
-	 * site is about.
+	 * One click from the notice: the plugin, then its starter sites, or its
+	 * window that asks what the site is about.
 	 */
 	public function handle_start() {
 		check_admin_referer( self::START_ACTION );
@@ -132,6 +132,11 @@ class Caller {
 
 		// Activating loaded the plugin, so its version is known.
 		$has_ai = defined( 'SHADCN_BLOCKS_VERSION' ) && version_compare( SHADCN_BLOCKS_VERSION, self::AI_VERSION, '>=' );
+		// Whole websites to choose from, since the plugin's 1.4.0. It leads on to Shadcn AI too.
+		if ( $has_ai && file_exists( SHADCN_BLOCKS_DIR . 'inc/StarterSites/Caller.php' ) ) {
+			wp_safe_redirect( admin_url( 'themes.php?page=shadcn-starter-sites' ) );
+			exit;
+		}
 		wp_safe_redirect( admin_url( $has_ai ? 'post-new.php?post_type=page&shadcn-ai=homepage' : 'plugins.php' ) );
 		exit;
 	}
@@ -243,12 +248,12 @@ class Caller {
 		?>
 		<div class="notice notice-info">
 			<p>
-				<strong><?php esc_html_e( 'Describe your site and get a website', 'shadcn' ); ?></strong><br />
+				<strong><?php esc_html_e( 'Start your website', 'shadcn' ); ?></strong><br />
 				<?php
 				echo esc_html(
 					'' === $path
-						? __( 'Shadcn AI makes the pages, the menu and the look from what you write. It comes with the free plugin YayCommerce Blocks for Shadcn UI, which this installs from WordPress.org.', 'shadcn' )
-						: __( 'Shadcn AI makes the pages, the menu and the look from what you write. It comes with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
+						? __( 'Pick a ready-made site, or describe yours and let Shadcn AI make it. Both come with the free plugin YayCommerce Blocks for Shadcn UI, which this installs from WordPress.org.', 'shadcn' )
+						: __( 'Pick a ready-made site, or describe yours and let Shadcn AI make it. Both come with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
 				);
 				?>
 			</p>
