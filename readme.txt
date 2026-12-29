@@ -79,6 +79,7 @@ Now requires WordPress 7.0 and PHP 7.4 or later. The light and dark mode button 
 * Added: Base colors for the grays, as in Shadcn: Neutral, Stone, Zinc, Mauve, Olive, Mist or Taupe, under Appearance > Site Color.
 * Added: "Edit with Shadcn" in the toolbar, one menu for the page, its template and the site color.
 * Fixed: The install button for the blocks plugin, in the admin notice and in the block editor, looks for the plugin under its current name, YayCommerce Blocks for Shadcn UI. It asked for the old name before and could not find it.
+* Fixed: The admin notice about the blocks plugin can be closed, and stays closed.
 * Updated: Tested with WordPress 7.2.
 * Updated: The theme's tags, FAQ and license text describe what the theme really has.
 
@@ -144,6 +145,70 @@ For support, questions, or to report bugs, please contact the theme author or vi
 
 * Built with Shadcn UI principles
 * Block-based architecture inspired by modern WordPress theme development
+* The pictures of the starter sites in `assets/images/starter-sites` are our own work (GPLv3 or later). The photos in them come from the WordPress Photo Directory and are in the public domain (CC0):
+  * https://wordpress.org/photos/photo/8236a11dc7/, by Manjil Aryal
+  * https://wordpress.org/photos/photo/4856abf5d4/, by Alina Kakshapati
+  * https://wordpress.org/photos/photo/396a558336/, by diegolopez97
+  * https://wordpress.org/photos/photo/2636a11d70/, by Manjil Aryal
+  * https://wordpress.org/photos/photo/95167ce5fb/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/396ad1d9d7/, by Md. Meahadi Hasan
+  * https://wordpress.org/photos/photo/8926919930/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/5656200b71/, by Jennifer Bourn
+  * https://wordpress.org/photos/photo/5826b067d5/, by sserrano2005
+  * https://wordpress.org/photos/photo/6346b10aa5/, by Raúl Castro Acuña
+  * https://wordpress.org/photos/photo/2206a2acc0/, by Sakin Shrestha
+  * https://wordpress.org/photos/photo/436a2850e4/, by shirishpoudel07
+  * https://wordpress.org/photos/photo/2226a15dce/, by Sakin Shrestha
+  * https://wordpress.org/photos/photo/2693168369/, by shirishpoudel07
+  * https://wordpress.org/photos/photo/2096b25775/, by CHiSA
+  * https://wordpress.org/photos/photo/355665d7fa/, by Nilo Velez
+  * https://wordpress.org/photos/photo/84865f32cc/, by Mohammad Adil Morshed
+  * https://wordpress.org/photos/photo/3636ad4acd/, by Nahuai Badiola
+  * https://wordpress.org/photos/photo/1176a27f62/, by Rashed Hossain
+  * https://wordpress.org/photos/photo/8806a27c64/, by Rashed Hossain
+  * https://wordpress.org/photos/photo/9446786923/, by Nilo Velez
+  * https://wordpress.org/photos/photo/6316b18466/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/2706b00320/, by Tawhid Sadman
+  * https://wordpress.org/photos/photo/6006a36cab/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/3396b0d7a7/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/76adfe4e12/, by Carlos Moreno
+  * https://wordpress.org/photos/photo/94269d8db0/, by Aina Kuleviciute
+  * https://wordpress.org/photos/photo/83269e50a5/, by emmanuelra2803
+  * https://wordpress.org/photos/photo/1276a00258/, by Pritam Sonone
+  * https://wordpress.org/photos/photo/5568af8767/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/226ae161ca/, by Carlos Moreno
+  * https://wordpress.org/photos/photo/90768208fe/, by Topher
+  * https://wordpress.org/photos/photo/298666ac21/, by Francisco Herrera
+  * https://wordpress.org/photos/photo/2366a28347/, by Manjil Aryal
+  * https://wordpress.org/photos/photo/2836aff948/, by genrodri04
+  * https://wordpress.org/photos/photo/536ae8dbe4/, by Faisal Ahammad
+  * https://wordpress.org/photos/photo/67265275a4/, by Chuck Grimmett
+  * https://wordpress.org/photos/photo/477668cf1e/, by Nilo Velez
+  * https://wordpress.org/photos/photo/8096a59242/, by Michelle Frechette
+  * https://wordpress.org/photos/photo/1286a081b5/, by NExT-Season
+  * https://wordpress.org/photos/photo/1266627422/, by Rámon van Raaij
+  * https://wordpress.org/photos/photo/473697e766/, by Kevin Baharvand
+  * https://wordpress.org/photos/photo/903647eadb/, by KafleG
+  * https://wordpress.org/photos/photo/574641d8aa/, by Nora Ferreirós
+  * https://wordpress.org/photos/photo/2346a53b34/, by Alina Kakshapati
+  * https://wordpress.org/photos/photo/1366968202/, by esanchezlmc
+  * https://wordpress.org/photos/photo/6486aa50ad/, by Swetha B Chandran
+  * https://wordpress.org/photos/photo/2976ae9829/, by Alina Kakshapati
+  * https://wordpress.org/photos/photo/5886ab3ec2/, by ashimkarki
+  * https://wordpress.org/photos/photo/3986a52bc9/, by arnoldo20
+  * https://wordpress.org/photos/photo/3766b28334/, by CHiSA
+  * https://wordpress.org/photos/photo/1906322013/, by ChrisEdwardsCE
+  * https://wordpress.org/photos/photo/632620a981/, by David Chandra Purnama
+  * https://wordpress.org/photos/photo/84965be423/, by Farhan Srambiyan
+  * https://wordpress.org/photos/photo/34965c1f9c/, by Nilo Velez
+  * https://wordpress.org/photos/photo/89565c51da/, by Jonathan Desrosiers
+  * https://wordpress.org/photos/photo/9126a2a85c/, by Vishnu Chandra
+  * https://wordpress.org/photos/photo/766ab74a27/, by Topher
+  * https://wordpress.org/photos/photo/18462edefd/, by ChrisEdwardsCE
+  * https://wordpress.org/photos/photo/1106adfe7f/, by Carlos Moreno
+  * https://wordpress.org/photos/photo/1596a0e964/, by Vishnu Chandra
+  * https://wordpress.org/photos/photo/9526adb3d6/, by Bigul Malayi
+  * https://wordpress.org/photos/photo/8269bbadd7/, by Vishnu Chandra
 
 == License ==
 

@@ -12,6 +12,7 @@
 
 namespace Shadcn\BlocksPlugin;
 
+use Shadcn\StarterSites\Caller as StarterSites;
 use Shadcn\Traits\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
@@ -41,11 +42,15 @@ class Caller {
 	/** First plugin version that opens Shadcn AI from an address. */
 	const AI_VERSION = '1.2.0';
 
+	/** AJAX action, nonce and user meta of the notice a user closed for good. */
+	const DISMISS_ACTION = 'shadcn_blocks_notice_dismissed';
+
 	protected function __construct() {
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_setup' ) );
 		add_action( 'wp_ajax_' . self::SETUP_ACTION, array( $this, 'ajax_install_blocks' ) );
 		add_action( 'admin_post_' . self::START_ACTION, array( $this, 'handle_start' ) );
+		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( $this, 'ajax_dismiss_notice' ) );
 	}
 
 	/**
@@ -125,6 +130,9 @@ class Caller {
 	public function handle_start() {
 		check_admin_referer( self::START_ACTION );
 
+		// The starter site the user was looking at, opened by the plugin.
+		$site = isset( $_GET['site'] ) ? sanitize_key( $_GET['site'] ) : '';
+
 		$done = $this->set_up();
 		if ( is_wp_error( $done ) ) {
 			wp_die( esc_html( $done->get_error_message() ), '', array( 'back_link' => true ) );
@@ -134,7 +142,7 @@ class Caller {
 		$has_ai = defined( 'SHADCN_BLOCKS_VERSION' ) && version_compare( SHADCN_BLOCKS_VERSION, self::AI_VERSION, '>=' );
 		// Whole websites to choose from, since the plugin's 1.4.0. It leads on to Shadcn AI too.
 		if ( $has_ai && file_exists( SHADCN_BLOCKS_DIR . 'inc/StarterSites/Caller.php' ) ) {
-			wp_safe_redirect( admin_url( 'themes.php?page=shadcn-starter-sites' ) );
+			wp_safe_redirect( StarterSites::url( $site ) );
 			exit;
 		}
 		wp_safe_redirect( admin_url( $has_ai ? 'post-new.php?post_type=page&shadcn-ai=homepage' : 'plugins.php' ) );
@@ -224,6 +232,15 @@ class Caller {
 	}
 
 	/**
+	 * The notice stays closed for this user.
+	 */
+	public function ajax_dismiss_notice() {
+		check_ajax_referer( self::DISMISS_ACTION, 'nonce' );
+		update_user_meta( get_current_user_id(), self::DISMISS_ACTION, 1 );
+		wp_send_json_success();
+	}
+
+	/**
 	 * Print the notice when the plugin is missing or installed but inactive.
 	 */
 	public function render_notice() {
@@ -233,12 +250,12 @@ class Caller {
 			return;
 		}
 
-		if ( ! $this->is_relevant_screen() ) {
+		if ( ! $this->is_relevant_screen() || get_user_meta( get_current_user_id(), self::DISMISS_ACTION, true ) ) {
 			return;
 		}
 
 		$path   = $this->installed_path();
-		$action = $this->start_action( $path );
+		$action = $this->start_action();
 
 		if ( empty( $action ) ) {
 			// The user cannot install or activate plugins; a button they
@@ -246,7 +263,7 @@ class Caller {
 			return;
 		}
 		?>
-		<div class="notice notice-info">
+		<div class="notice notice-info is-dismissible" id="shadcn-blocks-notice">
 			<p>
 				<strong><?php esc_html_e( 'Start your website', 'shadcn' ); ?></strong><br />
 				<?php
@@ -261,18 +278,29 @@ class Caller {
 				<a class="button button-primary" href="<?php echo esc_url( $action['url'] ); ?>">
 					<?php echo esc_html( $action['label'] ); ?>
 				</a>
+				<a class="button" href="<?php echo esc_url( StarterSites::url() ); ?>"><?php esc_html_e( 'See the starter sites', 'shadcn' ); ?></a>
 			</p>
 		</div>
 		<?php
+		// WordPress adds the close button and hides the notice; this remembers it.
+		wp_print_inline_script_tag(
+			sprintf(
+				'document.getElementById( "shadcn-blocks-notice" ).addEventListener( "click", function ( event ) { if ( event.target.closest( ".notice-dismiss" ) ) { fetch( %1$s, { method: "POST", credentials: "same-origin", keepalive: true, body: new URLSearchParams( { action: %2$s, nonce: %3$s } ) } ); } } );',
+				wp_json_encode( admin_url( 'admin-ajax.php' ) ),
+				wp_json_encode( self::DISMISS_ACTION ),
+				wp_json_encode( wp_create_nonce( self::DISMISS_ACTION ) )
+			)
+		);
 	}
 
 	/**
-	 * The notice's button.
+	 * The button that gets the plugin, here and on the starter sites' page.
 	 *
-	 * @param string $path Plugin path, or '' when it isn't installed.
+	 * @param string $site Starter site to open afterwards, or '' for the list.
 	 * @return array{url:string,label:string}|array{} Empty when not permitted.
 	 */
-	private function start_action( $path ) {
+	public function start_action( $site = '' ) {
+		$path = $this->installed_path();
 		if ( ! current_user_can( 'activate_plugins' ) || ( '' === $path && ! current_user_can( 'install_plugins' ) ) ) {
 			return array();
 		}
@@ -288,10 +316,23 @@ class Caller {
 			);
 		}
 
+		if ( '' === $site ) {
+			$label = '' === $path ? __( 'Install and start', 'shadcn' ) : __( 'Activate and start', 'shadcn' );
+		} else {
+			$label = '' === $path ? __( 'Install and open this site', 'shadcn' ) : __( 'Activate and open this site', 'shadcn' );
+		}
+
 		return array(
-			'url'   => wp_nonce_url( admin_url( 'admin-post.php?action=' . self::START_ACTION ), self::START_ACTION ),
-			'label' => '' === $path ? __( 'Install and start', 'shadcn' ) : __( 'Activate and start', 'shadcn' ),
+			'url'   => wp_nonce_url( add_query_arg( array_filter( array( 'action' => self::START_ACTION, 'site' => $site ) ), admin_url( 'admin-post.php' ) ), self::START_ACTION ),
+			'label' => $label,
 		);
+	}
+
+	/**
+	 * @return bool Whether the plugin is on this site but not active.
+	 */
+	public function is_installed() {
+		return '' !== $this->installed_path();
 	}
 }
 

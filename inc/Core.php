@@ -24,6 +24,7 @@ class Core {
 		// The blocks, the section patterns and Shadcn AI all ship with the
 		// YayCommerce Blocks for Shadcn UI plugin; this only asks for it when missing.
 		require_once __DIR__ . '/BlocksPlugin/Caller.php';
+		require_once __DIR__ . '/StarterSites/Caller.php';
 	}
 
 	public function setup_theme() {
