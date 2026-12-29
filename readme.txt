@@ -79,6 +79,7 @@ Now requires WordPress 7.0 and PHP 7.4 or later. The light and dark mode button 
 * Added: Base colors for the grays, as in Shadcn: Neutral, Stone, Zinc, Mauve, Olive, Mist or Taupe, under Appearance > Site Color.
 * Added: "Edit with Shadcn" in the toolbar, one menu for the page, its template and the site color.
 * Fixed: The install button for the blocks plugin, in the admin notice and in the block editor, looks for the plugin under its current name, YayCommerce Blocks for Shadcn UI. It asked for the old name before and could not find it.
+* Fixed: The admin notice about the blocks plugin can be closed, and stays closed.
 * Updated: Tested with WordPress 7.2.
 * Updated: The theme's tags, FAQ and license text describe what the theme really has.
 
