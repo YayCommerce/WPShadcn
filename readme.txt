@@ -6,7 +6,7 @@ Tags: blog, block-patterns, full-site-editing
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 
 WP Shadcn is a modern, lightweight WordPress theme built with Shadcn UI components and contemporary web technologies.
 
@@ -61,6 +61,16 @@ A: Yes, the theme follows WordPress best practices and semantic HTML standards f
 A: When creating or editing pages/posts, look for the "Patterns" section in the Block Editor to insert pre-designed content blocks.
 
 == Changelog ==
+
+= 1.5.0 =
+Product cards and colors to choose from, together with YayCommerce Blocks for Shadcn UI 1.4.0.
+
+* Added: 10 product cards - Clean, Portrait, Overlay, Reveal, Quick add, Detailed, Soft, Price tag, Side by side and List. Select a product grid in the editor and use "Change layout" in its toolbar. "Bordered" brings back the card of before.
+* Added: 10 colors under Styles - Blue, Violet, Rose, Orange, Yellow, Green, Teal, Olive, Plum and Cocoa. The last four are new under Appearance > Site Color too.
+* Added: Appearance > Starter sites shows the ready-made websites of the free blocks plugin, before you install it.
+* Added: YaySwatches, YayReviews, YayExtra, YayPricing, YayBoost, YayLoyalty and YayCurrency follow the site color, corners and dark mode, in every shop layout. A header with a currency switcher for YayCurrency.
+* Fixed: The light and dark mode button works with the keyboard, and quiet text is easier to read.
+* Fixed: Cart on phones, the classic checkout, and text on buttons in the Rose color.
 
 = 1.4.0 =
 A website from one sentence, together with YayCommerce Blocks for Shadcn UI 1.3.0.
