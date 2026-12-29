@@ -71,6 +71,10 @@ Product cards and colors to choose from, together with YayCommerce Blocks for Sh
 * Added: YaySwatches, YayReviews, YayExtra, YayPricing, YayBoost, YayLoyalty and YayCurrency follow the site color, corners and dark mode, in every shop layout. A header with a currency switcher for YayCurrency.
 * Fixed: The light and dark mode button works with the keyboard, and quiet text is easier to read.
 * Fixed: Cart on phones, the classic checkout, and text on buttons in the Rose color.
+* Fixed: The button on the 404 page leads to the homepage. It had no link before.
+* Fixed: The footer shows the current year instead of 2025.
+* Fixed: Striped tables in dark mode and the CTA Centered Text pattern are readable.
+* Removed: "Free returns within 30 days" and "Fast delivery" from the cart page. A shop makes its own promises.
 
 = 1.4.0 =
 A website from one sentence, together with YayCommerce Blocks for Shadcn UI 1.3.0.
