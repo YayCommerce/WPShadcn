@@ -111,8 +111,11 @@
 
   /** Light or dark text for a button of this color: light when both can be read. */
   function textOn(color, c, h) {
-    var light = "#fafafa";
-    if (contrast(light, color) >= READABLE) {
+    var light = ["#fafafa", "#ffffff"].filter(function (white) {
+      // A little to spare: distinct() may still move it by a shade.
+      return contrast(white, color) >= READABLE + 0.02;
+    })[0];
+    if (light) {
       return light;
     }
     var dark = fromOklch(0.17, Math.min(c * 0.3, 0.04), h);

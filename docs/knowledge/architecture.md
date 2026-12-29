@@ -32,8 +32,9 @@ Every class uses `SingletonTrait` and instantiates itself on the last line of it
 |---|---|
 | `templates/` | 18 block templates, including WooCommerce ones (`archive-product.html`, `single-product.html`, `taxonomy-product_*.html`, `page-cart.html`, `page-checkout.html`, `order-confirmation.html`, `product-search-results.html`) and `coming-soon.html` |
 | `parts/` | `header`, `footer`, `checkout-header`, `checkout-footer`, declared in `theme.json` → `templateParts`. Parts embed patterns (`parts/checkout-header.html` uses `shadcn/header-2`) |
-| `patterns/` | 54 file-based patterns, slug `shadcn/<file>`. Every one has an `AI Hint:` header line |
-| `styles/blocks/*.json` | 8 block style variations (badge, card group, button variants, pill navigation), each with `blockTypes`. There are no global style variations (`styles/*.json`) |
+| `patterns/` | 67 file-based patterns, slug `shadcn/<file>`. Every one has an `AI Hint:` header line |
+| `styles/blocks/*.json` | 8 block style variations (badge, card group, button variants, pill navigation), each with `blockTypes`. |
+| `styles/*.json` | 10 color variations, one per color of Site Color. Written by `node tools/make-style-variations.js`: run it after changing `palette.js`, the theme's palette or `COLORS`, never edit them by hand |
 | `theme.json` | `version: 3`, palette, typography, spacing, template parts |
 
 ### The `AI Hint:` header
@@ -43,7 +44,7 @@ Each pattern's docblock carries `AI Hint: <one sentence>`. The theme itself neve
 ### Pattern families
 
 - **Section patterns** (`hero-*`, `features-*`, `incentives-*`, `logo-*`, `testimonial-12`, `cta-*`, `blog-1`, `404-*`, `header-*`, `footer-*`): in the inserter under `shadcn` plus a topic category.
-- **Layout patterns** (`checkout-*`, `mini-cart-*`): `Inserter: no`. Only the layout picker uses them. 22 patterns are `Inserter: no`: these 12, the four `template-*` patterns that templates embed, and the six page layouts below.
+- **Layout patterns** (`checkout-*`, `mini-cart-*`, `card-*`): `Inserter: no`. Only the layout picker uses them. 33 patterns are `Inserter: no`: these 23, the four `template-*` patterns that templates embed, and the six page layouts below.
 - **Page layouts** (`product-*`, `shop-*`): whole templates with `Template Types`, offered under a template's Design in the Site Editor, and by Shadcn AI for a new shop.
 - **Headers and footers** (`header-<n>`, `footer-<n>`): `Block Types: core/template-part/header|footer`, so "Replace" offers them. Shadcn AI finds them by these names, gives their Navigation block the new menu and points the `site-cta` button at the contact page. `header-7` and the others state `customer-account` themselves and list it under `ignoredHookedBlocks`, or WooCommerce adds a second one.
 
@@ -62,14 +63,14 @@ One color → the whole palette. `palette.js` (no WordPress, runs in Node) makes
 |---|---|---|
 | Button size | `inc/BlockSettings/ButtonSize/Caller.php` | Adds a `size` attribute to `core/button` via `block_type_metadata_settings`; the size control and class are in `script.js`, the sizes in `style.css` |
 | Hover settings | `inc/BlockSettings/HoverSettings/Caller.php` | Reads `style.hoverBackgroundColor`, `style.hoverTextColor`, `style.hoverBorder` on any block that supports colour or border, and writes `--hover-*` CSS variables into the rendered `style` attribute (`render_block`, plus a separate `render_block_woocommerce/product-button` path that also reads `data-hover-*` attributes). The frontend stylesheet is enqueued only when a block needed it |
-| Layout picker | `inc/BlockSettings/LayoutPicker/Caller.php` | "Change layout" toolbar button on `woocommerce/mini-cart-contents` and `woocommerce/checkout` |
+| Layout picker | `inc/BlockSettings/LayoutPicker/Caller.php` | "Change layout" toolbar button on `woocommerce/mini-cart-contents`, `woocommerce/checkout` and product grids (`woocommerce/product-template`, also from the `product-collection` around it) |
 
 `inc/Blocks/SvgImage/Caller.php` adds an "SVG Image" variation of `core/image`: attributes `svgCode`, `svgColor`, `svgSize`, rendered inline on `render_block_core/image` after `wp_kses` with an SVG allow-list (`get_allowed_svg_tags()`).
 
 ### Layout picker contract
 
-- A **family** is a target block plus a pattern-name prefix (`shadcn/mini-cart-`, `shadcn/checkout-`), defined in `LayoutPicker\Caller::get_families()`. A family with no matching registered patterns gets no button.
-- The layout class is derived from the pattern slug: `shadcn/checkout-stepped` → `is-checkout-stepped`. The CSS for that class lives in `assets/css/checkout-layouts.css` or `assets/css/mini-cart-layouts.css`. Renaming a pattern file renames its class and breaks existing sites' markup.
+- A **family** is a target block plus a pattern-name prefix (`shadcn/mini-cart-`, `shadcn/checkout-`, `shadcn/card-`), defined in `LayoutPicker\Caller::get_families()`. A family with no matching registered patterns gets no button.
+- The layout class is derived from the pattern slug: `shadcn/checkout-stepped` → `is-checkout-stepped`. The CSS for that class lives in `assets/css/checkout-layouts.css`, `mini-cart-layouts.css` or `product-card-layouts.css`. Product card rules use the `.wp-block-woocommerce-*` classes: the editor wraps each WooCommerce block once more, and only those are the outer element in both. Renaming a pattern file renames its class and breaks existing sites' markup.
 - Layout markup is passed from PHP as `window.shadcnLayoutPickers`, because the editor's `getBlockPatterns()` omits `Inserter: no` patterns.
 - Root attributes come from `parse_blocks()` and not the editor parser, so a layout change does not reset the Checkout block's store settings. `className` is dropped so classes the user added survive (`get_root_attributes()` docblock).
 - Checkout layouts all call `\Shadcn\Patterns\CheckoutLayout::render( $attributes )`. The block tree must stay complete, because WooCommerce re-inserts missing children of `checkout-fields-block` and `checkout-totals-block`. Pass every attribute a layout cares about, including those switched off, or the previous layout's value stays.

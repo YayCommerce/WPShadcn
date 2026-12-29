@@ -1,0 +1,153 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Violet",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#fdfdfd",
+					"name": "Background",
+					"slug": "background"
+				},
+				{
+					"color": "#0e0b17",
+					"name": "Foreground",
+					"slug": "foreground"
+				},
+				{
+					"color": "#ffffff",
+					"name": "Card",
+					"slug": "card"
+				},
+				{
+					"color": "#0e0b18",
+					"name": "Card Foreground",
+					"slug": "card-foreground"
+				},
+				{
+					"color": "#fafafa",
+					"name": "Popover",
+					"slug": "popover"
+				},
+				{
+					"color": "#0e0b19",
+					"name": "Popover Foreground",
+					"slug": "popover-foreground"
+				},
+				{
+					"color": "#7c3aed",
+					"name": "Primary",
+					"slug": "primary"
+				},
+				{
+					"color": "#fafaf9",
+					"name": "Primary Foreground",
+					"slug": "primary-foreground"
+				},
+				{
+					"color": "#f3f2fd",
+					"name": "Secondary",
+					"slug": "secondary"
+				},
+				{
+					"color": "#0e0b1a",
+					"name": "Secondary Foreground",
+					"slug": "secondary-foreground"
+				},
+				{
+					"color": "#f2f0fe",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "#6c697d",
+					"name": "Muted Foreground",
+					"slug": "muted-foreground"
+				},
+				{
+					"color": "#edeaff",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "#3d2e67",
+					"name": "Accent Foreground",
+					"slug": "accent-foreground"
+				},
+				{
+					"color": "#e7000b",
+					"name": "Destructive",
+					"slug": "destructive"
+				},
+				{
+					"color": "#fafaf8",
+					"name": "Destructive Foreground",
+					"slug": "destructive-foreground"
+				},
+				{
+					"color": "#f8f7ff",
+					"name": "Code",
+					"slug": "code"
+				},
+				{
+					"color": "#0e0b1b",
+					"name": "Code Foreground",
+					"slug": "code-foreground"
+				}
+			]
+		},
+		"custom": {
+			"siteColor": {
+				"seed": "#7c3aed",
+				"grays": "tinted",
+				"light": {
+					"primary-text": "#7c3aed",
+					"border": "#e3e1ed",
+					"input": "#e3e1ed",
+					"ring": "#887bbb",
+					"sidebar": "#f8f7ff",
+					"sidebar-foreground": "#0e0b17",
+					"sidebar-primary": "#7c3aed",
+					"sidebar-primary-foreground": "#fafaf9",
+					"sidebar-accent": "#f3f2fd",
+					"sidebar-accent-foreground": "#0e0b17",
+					"sidebar-border": "#e3e1ed",
+					"sidebar-ring": "#887bbb"
+				},
+				"dark": {
+					"background": "#0b0a11",
+					"foreground": "#f7f5fe",
+					"card": "#171520",
+					"card-foreground": "#f7f5fd",
+					"popover": "#22202b",
+					"popover-foreground": "#f7f5fc",
+					"primary": "#9a73fe",
+					"primary-foreground": "#100b1f",
+					"secondary": "#272431",
+					"secondary-foreground": "#f7f5fb",
+					"muted": "#25242e",
+					"muted-foreground": "#a5a1b7",
+					"accent": "#36314c",
+					"accent-foreground": "#e5e0fe",
+					"destructive": "#ff6467",
+					"destructive-foreground": "#0a0a0a",
+					"code": "#141318",
+					"code-foreground": "#f7f5fa",
+					"primary-text": "#a78afe",
+					"border": "#302f38",
+					"input": "#302f38",
+					"ring": "#7466a5",
+					"sidebar": "#141318",
+					"sidebar-foreground": "#f7f5fe",
+					"sidebar-primary": "#9a73fe",
+					"sidebar-primary-foreground": "#100b1f",
+					"sidebar-accent": "#272431",
+					"sidebar-accent-foreground": "#f7f5fe",
+					"sidebar-border": "#302f38",
+					"sidebar-ring": "#7466a5"
+				}
+			}
+		}
+	}
+}
