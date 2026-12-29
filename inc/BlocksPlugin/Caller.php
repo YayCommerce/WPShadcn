@@ -35,10 +35,14 @@ class Caller {
 	/** AJAX action and nonce for the editor modal's one-click plugin setup. */
 	const SETUP_ACTION = 'shadcn_ai_install_blocks';
 
+	/** AJAX action, nonce and user meta of the notice a user closed for good. */
+	const DISMISS_ACTION = 'shadcn_blocks_notice_dismissed';
+
 	protected function __construct() {
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_setup' ) );
 		add_action( 'wp_ajax_' . self::SETUP_ACTION, array( $this, 'ajax_install_blocks' ) );
+		add_action( 'wp_ajax_' . self::DISMISS_ACTION, array( $this, 'ajax_dismiss_notice' ) );
 	}
 
 	/**
@@ -190,6 +194,15 @@ class Caller {
 	}
 
 	/**
+	 * The notice stays closed for this user.
+	 */
+	public function ajax_dismiss_notice() {
+		check_ajax_referer( self::DISMISS_ACTION, 'nonce' );
+		update_user_meta( get_current_user_id(), self::DISMISS_ACTION, 1 );
+		wp_send_json_success();
+	}
+
+	/**
 	 * Print the notice when the plugin is missing or installed but inactive.
 	 */
 	public function render_notice() {
@@ -199,7 +212,7 @@ class Caller {
 			return;
 		}
 
-		if ( ! $this->is_relevant_screen() ) {
+		if ( ! $this->is_relevant_screen() || get_user_meta( get_current_user_id(), self::DISMISS_ACTION, true ) ) {
 			return;
 		}
 
@@ -214,7 +227,7 @@ class Caller {
 			return;
 		}
 		?>
-		<div class="notice notice-info">
+		<div class="notice notice-info is-dismissible" id="shadcn-blocks-notice">
 			<p>
 				<strong><?php esc_html_e( 'Shadcn', 'shadcn' ); ?>:</strong>
 				<?php esc_html_e( 'Install the YayCommerce Blocks for Shadcn UI plugin to use the theme\'s blocks, section patterns and Shadcn AI.', 'shadcn' ); ?>
@@ -226,6 +239,15 @@ class Caller {
 			</p>
 		</div>
 		<?php
+		// WordPress adds the close button and hides the notice; this remembers it.
+		wp_print_inline_script_tag(
+			sprintf(
+				'document.getElementById( "shadcn-blocks-notice" ).addEventListener( "click", function ( event ) { if ( event.target.closest( ".notice-dismiss" ) ) { fetch( %1$s, { method: "POST", credentials: "same-origin", keepalive: true, body: new URLSearchParams( { action: %2$s, nonce: %3$s } ) } ); } } );',
+				wp_json_encode( admin_url( 'admin-ajax.php' ) ),
+				wp_json_encode( self::DISMISS_ACTION ),
+				wp_json_encode( wp_create_nonce( self::DISMISS_ACTION ) )
+			)
+		);
 	}
 
 	/**
