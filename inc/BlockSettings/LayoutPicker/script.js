@@ -45,6 +45,9 @@
 
   config.families.forEach(function (family) {
     FAMILIES_BY_BLOCK[family.targetBlock] = family;
+    if (family.parentBlock) {
+      FAMILIES_BY_BLOCK[family.parentBlock] = family;
+    }
   });
 
   /* ----------------------------------------------------------------------
@@ -74,7 +77,24 @@
     };
   }
 
+  /** The family's own block: this one, or the first inside it. */
+  function findTarget(family, clientId) {
+    var editor = wp.data.select("core/block-editor");
+    if (editor.getBlockName(clientId) === family.targetBlock) {
+      return clientId;
+    }
+    return (
+      editor.getClientIdsOfDescendants(clientId).filter(function (id) {
+        return editor.getBlockName(id) === family.targetBlock;
+      })[0] || null
+    );
+  }
+
   function openPicker(family, clientId) {
+    clientId = findTarget(family, clientId);
+    if (!clientId) {
+      return;
+    }
     state = { family: family, clientId: clientId };
     notify();
   }
@@ -187,7 +207,63 @@
     );
   }
 
+  /**
+   * Product card skeleton: the pattern's own blocks as boxes and lines, inside
+   * the class names the stylesheet arranges. Two products show the grid.
+   */
+  function renderProductCardPreview(layout) {
+    var root = wp.blocks.parse(layout.content)[0];
+
+    function draw(block, key) {
+      var attributes = block.attributes;
+      var style = attributes.style || {};
+      var own = attributes.className ? " " + attributes.className : "";
+
+      switch (block.name) {
+        case "core/group":
+          var flow = attributes.layout || {};
+          var row = flow.orientation !== "vertical";
+          var padded = style.spacing && style.spacing.padding && style.spacing.padding.top !== "0";
+          return el(
+            "div",
+            {
+              key: key,
+              className: "wp-block-group" + own + (attributes.backgroundColor ? " is-" + attributes.backgroundColor : "") + (padded ? " is-padded" : ""),
+              style: {
+                flexDirection: row ? "row" : "column",
+                alignItems: !row ? "stretch" : { center: "center", bottom: "flex-end", stretch: "stretch" }[flow.verticalAlignment] || "flex-start",
+                justifyContent: row && flow.justifyContent === "space-between" ? "space-between" : undefined,
+                borderRadius: style.border && style.border.radius ? 5 : undefined,
+              },
+            },
+            block.innerBlocks.map(draw)
+          );
+        case "woocommerce/product-image":
+          return el("div", { key: key, className: "wp-block-woocommerce-product-image" }, el("span", { style: { aspectRatio: String(attributes.aspectRatio || "1") } }));
+        case "woocommerce/product-price":
+          return el("div", { key: key, className: "wp-block-woocommerce-product-price" }, line("a"));
+        case "woocommerce/product-button":
+          return el("div", { key: key, className: "wp-block-woocommerce-product-button" + own }, el("span", { className: "shadcn-layout-preview__bar" }));
+        case "core/post-excerpt":
+          return el("div", { key: key, className: "wp-block-post-excerpt" }, line("a"), line("b"));
+        case "woocommerce/product-rating":
+          return el("div", { key: key, className: "is-rating" }, line("a"));
+        default:
+          return el("div", { key: key, className: block.name === "core/post-title" ? "is-title" : own.trim() }, line("a"));
+      }
+    }
+
+    return el(
+      "ul",
+      { className: "wc-block-product-template " + layout.className },
+      [0, 1].map(function (index) {
+        return el("li", { key: index, className: "wc-block-product" }, root ? root.innerBlocks.map(draw) : null);
+      })
+    );
+  }
+
   var PREVIEWS = {
+    "product-card": renderProductCardPreview,
     "mini-cart": renderMiniCartPreview,
     checkout: renderCheckoutPreview,
   };

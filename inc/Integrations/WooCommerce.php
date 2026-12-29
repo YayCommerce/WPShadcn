@@ -82,7 +82,7 @@ class WooCommerce {
 	/**
 	 * The theme's WooCommerce styling.
 	 *
-	 * The two layout stylesheets only match once a layout class is applied, so
+	 * The layout stylesheets only match once a layout class is applied, so
 	 * loading them unconditionally costs a request and changes nothing else.
 	 */
 	public function enqueue_styles() {
@@ -92,6 +92,7 @@ class WooCommerce {
 		wp_enqueue_style( 'shadcn-woocommerce', $base . 'woocommerce.css', array(), $version );
 		wp_enqueue_style( 'shadcn-mini-cart-layouts', $base . 'mini-cart-layouts.css', array(), $version );
 		wp_enqueue_style( 'shadcn-checkout-layouts', $base . 'checkout-layouts.css', array(), $version );
+		wp_enqueue_style( 'shadcn-product-card-layouts', $base . 'product-card-layouts.css', array(), $version );
 	}
 }
 

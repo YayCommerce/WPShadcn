@@ -15,6 +15,10 @@
     { name: __("Orange", "shadcn"), color: "#ea580c" },
     { name: __("Yellow", "shadcn"), color: "#eab308" },
     { name: __("Green", "shadcn"), color: "#16803c" },
+    { name: __("Teal", "shadcn"), color: "#0f766e" },
+    { name: __("Olive", "shadcn"), color: "#5b6b1e" },
+    { name: __("Plum", "shadcn"), color: "#86198f" },
+    { name: __("Cocoa", "shadcn"), color: "#7c4a21" },
   ];
 
   // The theme's own.

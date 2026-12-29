@@ -19,10 +19,10 @@ use Shadcn\Traits\SingletonTrait;
  * omits non-inserter patterns, so the markup is handed to the script from PHP
  * instead of being fetched client side.
  *
- * A family is one block plus the pattern prefix that supplies its layouts. Both
+ * A family is one block plus the pattern prefix that supplies its layouts. The
  * families share the picker because the hard part - keeping the modal outside
  * the canvas iframe, never nesting dialogs, previewing blocks that render from
- * the Store API - is identical for both.
+ * the Store API - is identical for all.
  */
 class Caller {
 
@@ -35,7 +35,8 @@ class Caller {
 	/**
 	 * Describe every block that gets a layout picker.
 	 *
-	 * `preview` names the schematic the script draws on the layout cards; each
+	 * `parentBlock`, if any, is a block around the target that gets the button
+	 * too. `preview` names the schematic the script draws on the layout cards; each
 	 * family needs its own because the layout CSS targets a different DOM.
 	 *
 	 * @return array
@@ -61,6 +62,18 @@ class Caller {
 				'intro'         => __( 'Applying a layout rearranges the checkout columns and sections. Customer fields and payment options are unchanged.', 'shadcn' ),
 				/* translators: %s: layout name. */
 				'confirm'       => __( 'Apply the "%s" checkout layout? Changes you made to this template will be lost.', 'shadcn' ),
+			),
+			array(
+				'key'           => 'product-card',
+				'targetBlock'   => 'woocommerce/product-template',
+				// Where people click first: the button there finds the template inside.
+				'parentBlock'   => 'woocommerce/product-collection',
+				'patternPrefix' => 'shadcn/card-',
+				'preview'       => 'product-card',
+				'modalTitle'    => __( 'Choose a product card', 'shadcn' ),
+				'intro'         => __( 'Applying a card changes how each product in this grid looks. Which products it shows stays the same.', 'shadcn' ),
+				/* translators: %s: layout name. */
+				'confirm'       => __( 'Use "%s" for every product in this grid? Changes you made to the card will be lost.', 'shadcn' ),
 			),
 		);
 	}

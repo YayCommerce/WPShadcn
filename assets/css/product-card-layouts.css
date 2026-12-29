@@ -1,0 +1,302 @@
+/* ==========================================================================
+Product card layouts
+========================================================================== */
+
+/* One rule set per pattern in patterns/card-*.php. The class sits on the
+   product template, set by "Change layout" (inc/BlockSettings/LayoutPicker).
+   The .wp-block-woocommerce-* classes are the outer element of each block on
+   the site and in the editor, which wraps them once more. */
+
+.wc-block-product-template[class*="is-card-"] {
+  row-gap: 2rem;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-woocommerce-product-image {
+  position: relative;
+  margin: 0;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-woocommerce-product-image img {
+  display: block;
+  width: 100%;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-woocommerce-product-button {
+  margin: 0;
+}
+
+/* Price and rating keep their own line height, or a row of them looks crooked. */
+.wc-block-product-template[class*="is-card-"] :is(.wp-block-woocommerce-product-price, .wp-block-woocommerce-product-rating) {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-group.is-nowrap:not(.is-vertical) > .wp-block-woocommerce-product-price {
+  flex-shrink: 0;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-group.is-nowrap:not(.is-vertical) > :is(.wp-block-group, .wp-block-post-title) {
+  min-width: 0;
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-post-excerpt :is(p, .wp-block-post-excerpt__excerpt) {
+  margin: 0;
+}
+
+.wc-block-product-template .shadcn-card-category {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wc-block-product-template .shadcn-card-category a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* In a page's text links are underlined; a name on a card is one only under the pointer. */
+.wc-block-product-template[class*="is-card-"] .wp-block-post-title a:not(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+/* The picture moves a little closer. */
+@media (prefers-reduced-motion: no-preference) {
+  .wc-block-product-template:is(.is-card-clean, .is-card-portrait, .is-card-overlay, .is-card-price-tag) .wp-block-woocommerce-product-image img {
+    transition: scale 0.5s ease;
+  }
+
+  .wc-block-product-template:is(.is-card-clean, .is-card-portrait, .is-card-overlay, .is-card-price-tag)
+    .wc-block-product:hover
+    .wp-block-woocommerce-product-image
+    img {
+    scale: 1.04;
+  }
+}
+
+.wc-block-product-template[class*="is-card-"] .wp-block-woocommerce-product-image {
+  overflow: hidden;
+}
+
+/* A round cart button: the text stays for screen readers. */
+.wc-block-product-template .wp-block-woocommerce-product-button.is-round {
+  flex: none;
+  width: auto;
+}
+
+.wc-block-product-template .is-round .wp-block-button__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 0;
+  padding: 0;
+  border-radius: 999px;
+  /* The editor has the text right in the button. */
+  font-size: 0 !important;
+}
+
+.wc-block-product-template .is-round .wp-block-button__link > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wc-block-product-template .is-round .wp-block-button__link::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  mask: var(--shadcn-card-icon) center / contain no-repeat;
+  /* Lucide: plus for a cart button, arrow-right for a link to the product. */
+  --shadcn-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E");
+}
+
+.wc-block-product-template .is-round a.wp-block-button__link:not(.editor-styles-wrapper *)::before {
+  --shadcn-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+
+/* Added: a check mark in place of the "View cart" link, which has no room. */
+.wc-block-product-template .is-round .wp-block-button__link:has(+ span:not([hidden]) .added_to_cart)::before {
+  --shadcn-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.wc-block-product-template .is-round .added_to_cart {
+  display: none;
+}
+
+/* Portrait */
+.is-card-portrait .wp-block-group {
+  text-align: center;
+}
+
+/* Overlay */
+.is-card-overlay .wc-block-product > .wp-block-group {
+  position: relative;
+  overflow: hidden;
+}
+
+.is-card-overlay .shadcn-card-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding-top: 5rem !important;
+  background: linear-gradient(to top, rgb(0 0 0 / 82%), rgb(0 0 0 / 60%) 45%, transparent);
+  color: #fff;
+  pointer-events: none;
+}
+
+.is-card-overlay .shadcn-card-caption :is(a, button) {
+  pointer-events: auto;
+}
+
+.is-card-overlay .shadcn-card-caption :is(.wp-block-post-title, .wp-block-post-title a, .wp-block-woocommerce-product-price, .wp-block-woocommerce-product-price *) {
+  color: #fff;
+}
+
+.is-card-overlay .is-round .wp-block-button__link {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+/* Reveal */
+.is-card-reveal .shadcn-card-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.is-card-reveal .shadcn-card-media .wp-block-woocommerce-product-button {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem;
+  width: auto;
+}
+
+.is-card-reveal .added_to_cart {
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--wp--preset--color--background);
+  color: var(--wp--preset--color--foreground);
+}
+
+@media (hover: hover) {
+  .is-card-reveal .shadcn-card-media .wp-block-woocommerce-product-button {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+
+  .is-card-reveal .wc-block-product:is(:hover, :focus-within) .wp-block-woocommerce-product-button {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+/* Detailed, Side by side: the last line stands at the bottom of every card. */
+:is(.is-card-detailed, .is-card-side) .shadcn-card-body {
+  flex: 1;
+}
+
+:is(.is-card-detailed, .is-card-side) .shadcn-card-foot {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.is-card-detailed .wc-block-product > .wp-block-group {
+  overflow: hidden;
+}
+
+/* Soft */
+.is-card-soft .wp-block-woocommerce-product-button {
+  margin-top: auto;
+}
+
+/* Price tag */
+.is-card-price-tag .shadcn-card-media {
+  position: relative;
+}
+
+.is-card-price-tag .shadcn-card-media .wp-block-woocommerce-product-price {
+  position: absolute;
+  inset: auto auto 0.75rem 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--wp--preset--color--background);
+  color: var(--wp--preset--color--foreground);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+
+/* Side by side: fewer columns than the block says, or the text has no room. */
+.wc-block-product-template.is-card-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+}
+
+.wc-block-product-template.is-card-side > li {
+  width: auto;
+}
+
+.is-card-side .wp-block-woocommerce-product-image {
+  flex: 0 0 40%;
+}
+
+.is-card-side .wp-block-woocommerce-product-image :is(a, img) {
+  height: 100%;
+}
+
+/* List */
+.wc-block-product-template.is-card-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0;
+}
+
+.wc-block-product-template.is-card-list > li {
+  width: auto;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.is-card-list .wp-block-woocommerce-product-image {
+  flex: 0 0 5rem;
+}
+
+.is-card-list .shadcn-card-body {
+  flex: 1;
+}
+
+.is-card-list .wc-block-product > .wp-block-group > .wp-block-woocommerce-product-button {
+  margin-top: 0;
+}
+
+/* On a phone the price goes under the name, and the text has no room. */
+@media (max-width: 599px) {
+  .is-card-list .wc-block-product > .wp-block-group {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0 1rem;
+  }
+
+  .is-card-list .wp-block-woocommerce-product-image {
+    grid-row: 1 / span 2;
+  }
+
+  .is-card-list .shadcn-card-body {
+    align-self: end;
+  }
+
+  .is-card-list .wp-block-post-excerpt {
+    display: none;
+  }
+
+  .is-card-list .wc-block-product > .wp-block-group > .wp-block-woocommerce-product-price {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+
+  .is-card-list .wc-block-product > .wp-block-group > .wp-block-woocommerce-product-button {
+    grid-area: 1 / 3 / span 2;
+    align-self: center;
+  }
+}
