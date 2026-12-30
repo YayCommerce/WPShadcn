@@ -64,6 +64,11 @@ class Caller {
 			wp_get_theme()->get( 'Version' ),
 			true
 		);
+		wp_add_inline_script(
+			'shadcn/svg-image',
+			'window.shadcnSvgTags = ' . wp_json_encode( array_map( 'array_keys', $this->get_allowed_svg_tags() ) ) . ';',
+			'before'
+		);
 	}
 
 	/**
