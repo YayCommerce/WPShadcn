@@ -252,12 +252,12 @@ class Caller {
 		?>
 		<div class="notice notice-info is-dismissible" id="shadcn-blocks-notice">
 			<p>
-				<strong><?php esc_html_e( 'Get the blocks made for this theme', 'shadcn' ); ?></strong><br />
+				<strong><?php esc_html_e( 'Get more from the Shadcn theme', 'shadcn' ); ?></strong><br />
 				<?php
 				echo esc_html(
 					'' === $path
-						? __( 'More blocks, over 500 section patterns and Shadcn AI come with the free plugin YayCommerce Blocks for Shadcn UI. The button installs it from WordPress.org.', 'shadcn' )
-						: __( 'More blocks, over 500 section patterns and Shadcn AI come with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
+						? __( 'Starter sites, more blocks, over 500 section patterns and Shadcn AI come with the free plugin YayCommerce Blocks for Shadcn UI. The button installs it from WordPress.org.', 'shadcn' )
+						: __( 'Starter sites, more blocks, over 500 section patterns and Shadcn AI come with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
 				);
 				?>
 			</p>
