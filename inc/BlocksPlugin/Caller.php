@@ -12,7 +12,6 @@
 
 namespace Shadcn\BlocksPlugin;
 
-use Shadcn\StarterSites\Caller as StarterSites;
 use Shadcn\Traits\SingletonTrait;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,11 +35,8 @@ class Caller {
 	/** AJAX action and nonce for the editor modal's one-click plugin setup. */
 	const SETUP_ACTION = 'shadcn_ai_install_blocks';
 
-	/** Admin action behind the notice's button: plugin setup, then Shadcn AI. */
-	const START_ACTION = 'shadcn_start_site';
-
-	/** First plugin version that opens Shadcn AI from an address. */
-	const AI_VERSION = '1.2.0';
+	/** Admin action behind the button of the notice and of Page. */
+	const START_ACTION = 'shadcn_get_blocks';
 
 	/** AJAX action, nonce and user meta of the notice a user closed for good. */
 	const DISMISS_ACTION = 'shadcn_blocks_notice_dismissed';
@@ -124,28 +120,19 @@ class Caller {
 	}
 
 	/**
-	 * One click from the notice: the plugin, then its starter sites, or its
-	 * window that asks what the site is about.
+	 * One click from the notice or Appearance → Shadcn Blocks. It ends on the
+	 * list of plugins, as an activation there does: what comes next is for the
+	 * plugin to say.
 	 */
 	public function handle_start() {
 		check_admin_referer( self::START_ACTION );
-
-		// The starter site the user was looking at, opened by the plugin.
-		$site = isset( $_GET['site'] ) ? sanitize_key( $_GET['site'] ) : '';
 
 		$done = $this->set_up();
 		if ( is_wp_error( $done ) ) {
 			wp_die( esc_html( $done->get_error_message() ), '', array( 'back_link' => true ) );
 		}
 
-		// Activating loaded the plugin, so its version is known.
-		$has_ai = defined( 'SHADCN_BLOCKS_VERSION' ) && version_compare( SHADCN_BLOCKS_VERSION, self::AI_VERSION, '>=' );
-		// Whole websites to choose from, since the plugin's 1.4.0. It leads on to Shadcn AI too.
-		if ( $has_ai && file_exists( SHADCN_BLOCKS_DIR . 'inc/StarterSites/Caller.php' ) ) {
-			wp_safe_redirect( StarterSites::url( $site ) );
-			exit;
-		}
-		wp_safe_redirect( admin_url( $has_ai ? 'post-new.php?post_type=page&shadcn-ai=homepage' : 'plugins.php' ) );
+		wp_safe_redirect( admin_url( 'plugins.php?activate=true' ) );
 		exit;
 	}
 
@@ -265,12 +252,12 @@ class Caller {
 		?>
 		<div class="notice notice-info is-dismissible" id="shadcn-blocks-notice">
 			<p>
-				<strong><?php esc_html_e( 'Start your website', 'shadcn' ); ?></strong><br />
+				<strong><?php esc_html_e( 'Get the blocks made for this theme', 'shadcn' ); ?></strong><br />
 				<?php
 				echo esc_html(
 					'' === $path
-						? __( 'Pick a ready-made site, or describe yours and let Shadcn AI make it. Both come with the free plugin YayCommerce Blocks for Shadcn UI, which this installs from WordPress.org.', 'shadcn' )
-						: __( 'Pick a ready-made site, or describe yours and let Shadcn AI make it. Both come with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
+						? __( 'More blocks, over 500 section patterns and Shadcn AI come with the free plugin YayCommerce Blocks for Shadcn UI. The button installs it from WordPress.org.', 'shadcn' )
+						: __( 'More blocks, over 500 section patterns and Shadcn AI come with the plugin YayCommerce Blocks for Shadcn UI, which is installed but not active.', 'shadcn' )
 				);
 				?>
 			</p>
@@ -278,7 +265,7 @@ class Caller {
 				<a class="button button-primary" href="<?php echo esc_url( $action['url'] ); ?>">
 					<?php echo esc_html( $action['label'] ); ?>
 				</a>
-				<a class="button" href="<?php echo esc_url( StarterSites::url() ); ?>"><?php esc_html_e( 'See the starter sites', 'shadcn' ); ?></a>
+				<a class="button" href="<?php echo esc_url( Page::url() ); ?>"><?php esc_html_e( 'See what it adds', 'shadcn' ); ?></a>
 			</p>
 		</div>
 		<?php
@@ -294,12 +281,11 @@ class Caller {
 	}
 
 	/**
-	 * The button that gets the plugin, here and on the starter sites' page.
+	 * The button that gets the plugin, here and on Page.
 	 *
-	 * @param string $site Starter site to open afterwards, or '' for the list.
 	 * @return array{url:string,label:string}|array{} Empty when not permitted.
 	 */
-	public function start_action( $site = '' ) {
+	public function start_action() {
 		$path = $this->installed_path();
 		if ( ! current_user_can( 'activate_plugins' ) || ( '' === $path && ! current_user_can( 'install_plugins' ) ) ) {
 			return array();
@@ -316,15 +302,9 @@ class Caller {
 			);
 		}
 
-		if ( '' === $site ) {
-			$label = '' === $path ? __( 'Install and start', 'shadcn' ) : __( 'Activate and start', 'shadcn' );
-		} else {
-			$label = '' === $path ? __( 'Install and open this site', 'shadcn' ) : __( 'Activate and open this site', 'shadcn' );
-		}
-
 		return array(
-			'url'   => wp_nonce_url( add_query_arg( array_filter( array( 'action' => self::START_ACTION, 'site' => $site ) ), admin_url( 'admin-post.php' ) ), self::START_ACTION ),
-			'label' => $label,
+			'url'   => wp_nonce_url( admin_url( 'admin-post.php?action=' . self::START_ACTION ), self::START_ACTION ),
+			'label' => '' === $path ? __( 'Install the plugin', 'shadcn' ) : __( 'Activate the plugin', 'shadcn' ),
 		);
 	}
 

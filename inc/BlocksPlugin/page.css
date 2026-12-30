@@ -1,0 +1,80 @@
+/* Appearance → Shadcn Blocks, while the blocks plugin is not active. */
+
+.shadcn-blocks-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1200px;
+  margin: 8px 0 20px;
+}
+
+.shadcn-blocks-intro p {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.shadcn-blocks-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0;
+}
+
+.shadcn-blocks-parts li {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.shadcn-blocks-parts h2 {
+  margin: 16px 16px 4px;
+  font-size: 14px;
+}
+
+.shadcn-blocks-parts p {
+  margin: 0 16px 16px;
+  color: #50575e;
+}
+
+/* The drawings. */
+
+.shadcn-blocks-parts svg {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #dcdcde;
+  background: #f6f7f7;
+  fill: #c3c4c7;
+}
+
+.shadcn-blocks-parts .ink {
+  fill: #50575e;
+}
+
+.shadcn-blocks-parts .accent {
+  fill: var(--wp-admin-theme-color, #3858e9);
+}
+
+.shadcn-blocks-parts .soft {
+  fill: #e9eaeb;
+}
+
+.shadcn-blocks-parts .shade {
+  fill: #1d2327;
+  opacity: 0.25;
+}
+
+.shadcn-blocks-parts .card,
+.shadcn-blocks-parts .field {
+  fill: #fff;
+  stroke: #dcdcde;
+}
+
+.shadcn-blocks-parts .line {
+  fill: none;
+  stroke: #c3c4c7;
+}
