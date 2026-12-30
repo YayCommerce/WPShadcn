@@ -75,6 +75,7 @@ Product cards and colors to choose from, together with YayCommerce Blocks for Sh
 * Fixed: The footer shows the current year instead of 2025.
 * Fixed: Striped tables in dark mode and the CTA Centered Text pattern are readable.
 * Removed: "Free returns within 30 days" and "Fast delivery" from the cart page. A shop makes its own promises.
+* Security: SVG code pasted into an SVG Image can no longer run scripts in the editor. The published page was not affected.
 
 = 1.4.0 =
 A website from one sentence, together with YayCommerce Blocks for Shadcn UI 1.3.0.

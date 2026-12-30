@@ -72,22 +72,76 @@
     });
   });
 
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var allowed = {};
+  Object.keys(window.shadcnSvgTags || {}).forEach(function (tag) {
+    allowed[tag.toLowerCase()] = window.shadcnSvgTags[tag].map(function (name) {
+      return String(name).toLowerCase();
+    });
+  });
+
   /**
-   * Basic SVG sanitization for editor preview.
-   * Removes script tags and event handlers.
+   * Copy the tags and attributes that the published page keeps too. The code
+   * can come from anywhere, so it is never put on the page as HTML: a script
+   * in it would run as the user who is editing.
    */
-  function sanitizeSvgForPreview(svg) {
-    if (!svg || typeof svg !== "string") {
-      return "";
+  function copyAllowed(node) {
+    var names = allowed[node.localName.toLowerCase()];
+    if (!names || node.namespaceURI !== SVG_NS) {
+      return null;
     }
-    if (svg.indexOf("<svg") === -1) {
-      return "";
+
+    var copy = document.createElementNS(SVG_NS, node.localName);
+    Array.prototype.forEach.call(node.attributes, function (attribute) {
+      var name = attribute.name.toLowerCase();
+      // A link only to another part of the same drawing.
+      if (names.indexOf(name) !== -1 && (!/href$/.test(name) || attribute.value.charAt(0) === "#")) {
+        copy.setAttribute(name === "xlink:href" ? "href" : attribute.name, attribute.value);
+      }
+    });
+    Array.prototype.forEach.call(node.childNodes, function (child) {
+      var kept =
+        child.nodeType === 1
+          ? copyAllowed(child)
+          : child.nodeType === 3
+          ? document.createTextNode(child.nodeValue)
+          : null;
+      if (kept) {
+        copy.appendChild(kept);
+      }
+    });
+
+    return copy;
+  }
+
+  /**
+   * The drawings in SVG code, safe to show. Parsed in a document of its own,
+   * where nothing loads or runs.
+   */
+  function readSvg(code) {
+    if (!code || typeof code !== "string" || code.indexOf("<svg") === -1) {
+      return [];
     }
-    // Remove script tags and event handlers
-    return svg
-      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
-      .replace(/\s+on\w+\s*=\s*["'][^"']*["']/gi, "")
-      .replace(/\s+on\w+\s*=\s*[^\s>]+/gi, "");
+
+    return Array.prototype.filter
+      .call(new DOMParser().parseFromString(code, "text/html").querySelectorAll("svg"), function (svg) {
+        return !svg.parentElement.closest("svg");
+      })
+      .map(copyAllowed)
+      .filter(Boolean);
+  }
+
+  function SvgPreview(props) {
+    var ref = wp.element.useRef();
+
+    wp.element.useEffect(
+      function () {
+        ref.current.replaceChildren.apply(ref.current, readSvg(props.code));
+      },
+      [props.code]
+    );
+
+    return el("div", { className: "shadcn-svg-preview__content", ref: ref });
   }
 
   /**
@@ -106,8 +160,7 @@
         var svgCode = attributes.svgCode || "";
         var svgColor = attributes.svgColor || "";
         var svgSize = attributes.svgSize || "";
-        var sanitizedSvg = sanitizeSvgForPreview(svgCode);
-        var hasSvg = !!sanitizedSvg;
+        var hasSvg = svgCode.indexOf("<svg") !== -1;
 
         // Hooks must be called unconditionally
         var themeColors = useSetting("color.palette") || [];
@@ -218,10 +271,7 @@
             el(
               "figure",
               blockProps,
-              el("div", {
-                className: "shadcn-svg-preview__content",
-                dangerouslySetInnerHTML: { __html: sanitizedSvg },
-              })
+              el(SvgPreview, { code: svgCode })
             ),
             inspectorControls
           );
