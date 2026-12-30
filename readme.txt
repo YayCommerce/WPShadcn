@@ -67,7 +67,7 @@ Product cards and colors to choose from, together with YayCommerce Blocks for Sh
 
 * Added: 10 product cards - Clean, Portrait, Overlay, Reveal, Quick add, Detailed, Soft, Price tag, Side by side and List. Select a product grid in the editor and use "Change layout" in its toolbar. "Bordered" brings back the card of before.
 * Added: 10 colors under Styles - Blue, Violet, Rose, Orange, Yellow, Green, Teal, Olive, Plum and Cocoa. The last four are new under Appearance > Site Color too.
-* Added: Appearance > Shadcn Blocks shows what the free blocks plugin adds to the editor, before you install it.
+* Added: Appearance > Starter sites shows what the free blocks plugin adds to the editor, before you install it.
 * Added: YaySwatches, YayReviews, YayExtra, YayPricing, YayBoost, YayLoyalty and YayCurrency follow the site color, corners and dark mode, in every shop layout. A header with a currency switcher for YayCurrency.
 * Fixed: The light and dark mode button works with the keyboard, and quiet text is easier to read.
 * Fixed: Cart on phones, the classic checkout, and text on buttons in the Rose color.

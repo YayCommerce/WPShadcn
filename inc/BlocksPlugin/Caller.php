@@ -120,7 +120,7 @@ class Caller {
 	}
 
 	/**
-	 * One click from the notice or Appearance → Shadcn Blocks. It ends on the
+	 * One click from the notice or Appearance → Starter sites. It ends on the
 	 * list of plugins, as an activation there does: what comes next is for the
 	 * plugin to say.
 	 */

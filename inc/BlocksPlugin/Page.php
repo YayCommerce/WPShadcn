@@ -1,9 +1,10 @@
 <?php
 /**
- * Appearance → Shadcn Blocks while YayCommerce Blocks for Shadcn UI is not
+ * Appearance → Starter sites while YayCommerce Blocks for Shadcn UI is not
  * active: what the plugin adds to the editor, and the button to get it.
  *
- * About blocks and patterns only.
+ * About the plugin only: its starter sites are its own. Once active, it has a
+ * page of its own at the same address.
  *
  * @package Shadcn
  */
@@ -17,7 +18,8 @@ use Shadcn\Traits\SingletonTrait;
 class Page {
 	use SingletonTrait;
 
-	const SLUG = 'shadcn-blocks';
+	/** The same as the plugin's page. */
+	const SLUG = 'shadcn-starter-sites';
 
 	protected function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
@@ -37,8 +39,8 @@ class Page {
 			return;
 		}
 		add_theme_page(
-			__( 'Shadcn Blocks', 'shadcn' ),
-			__( 'Shadcn Blocks', 'shadcn' ),
+			__( 'Starter sites', 'shadcn' ),
+			__( 'Starter sites', 'shadcn' ),
 			'edit_theme_options',
 			self::SLUG,
 			array( $this, 'render' )
@@ -46,7 +48,7 @@ class Page {
 	}
 
 	public function enqueue( $hook ) {
-		if ( 'appearance_page_' . self::SLUG === $hook ) {
+		if ( 'appearance_page_' . self::SLUG === $hook && ! defined( 'SHADCN_BLOCKS_VERSION' ) ) {
 			wp_enqueue_style( 'shadcn-blocks-page', get_template_directory_uri() . '/inc/BlocksPlugin/page.css', array(), wp_get_theme( get_template() )->get( 'Version' ) );
 		}
 	}
@@ -97,15 +99,15 @@ class Page {
 		);
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'YayCommerce Blocks for Shadcn UI', 'shadcn' ); ?></h1>
+			<h1><?php esc_html_e( 'Starter sites', 'shadcn' ); ?></h1>
 			<div class="shadcn-blocks-intro">
 				<div>
-					<p><?php esc_html_e( 'The free plugin made for this theme. It adds these blocks and patterns to the block editor.', 'shadcn' ); ?></p>
+					<p><?php esc_html_e( 'Starter sites are part of YayCommerce Blocks for Shadcn UI, the free plugin made for this theme. It also adds these blocks and patterns to the block editor.', 'shadcn' ); ?></p>
 					<p>
 						<?php
 						echo esc_html(
 							Caller::get_instance()->is_installed()
-								? __( 'It is installed but not active.', 'shadcn' )
+								? __( 'The plugin is installed but not active.', 'shadcn' )
 								: __( 'The theme works without it too. The button installs it from WordPress.org.', 'shadcn' )
 						);
 						?>
