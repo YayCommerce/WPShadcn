@@ -120,9 +120,9 @@ class Caller {
 	}
 
 	/**
-	 * One click from the notice or Appearance → Starter sites. It ends on the
-	 * list of plugins, as an activation there does: what comes next is for the
-	 * plugin to say.
+	 * One click from the notice or Appearance → Starter sites. From there it
+	 * ends on the plugin's page at the same address, else on the list of
+	 * plugins, as an activation there does.
 	 */
 	public function handle_start() {
 		check_admin_referer( self::START_ACTION );
@@ -132,7 +132,10 @@ class Caller {
 			wp_die( esc_html( $done->get_error_message() ), '', array( 'back_link' => true ) );
 		}
 
-		wp_safe_redirect( admin_url( 'plugins.php?activate=true' ) );
+		// Versions before 1.4.0 have no such page.
+		$from_page = false !== strpos( (string) wp_get_referer(), 'page=' . Page::SLUG );
+		$has_page  = defined( 'SHADCN_BLOCKS_VERSION' ) && version_compare( SHADCN_BLOCKS_VERSION, '1.4.0', '>=' );
+		wp_safe_redirect( $from_page && $has_page ? Page::url() : admin_url( 'plugins.php?activate=true' ) );
 		exit;
 	}
 
